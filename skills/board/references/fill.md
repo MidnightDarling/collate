@@ -53,7 +53,7 @@
 
 ## 长卷
 
-能滑动、能缩放的长历史。从 `examples/homer.html` 复制，比从空白页改起来快。
+能滑动、能缩放的长历史。从 `examples/homer.html` 复制，比从空白页改起来快。时间短、点又密的，看 `examples/quijote.html`。
 
 | 写法 | 意思 |
 |------|------|

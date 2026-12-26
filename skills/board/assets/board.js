@@ -37,7 +37,7 @@
       const [a, b] = [k.a.p, k.b.p], dx = b[0] - a[0], turn = small ? 17 : 27, low = [b[0], b[1] + turn * 2], o = turn * 4 / 3;
       /* 每条线是一段或几段曲线；到对岸的那条，最后拐一个半圆的弯；长历史里改成从下面升上来 */
       k.under = far && k.a.top && k.b.top && k.a.year <= HEAD.year && k.b.year >= TAIL.year; /* 断口上面不能有别的线，要过去就从底下绕 */
-      k.c = k.under ? [[a, [a[0] + dx * .3, mix(y0, y1, .66)], [b[0] - dx * .3, mix(y0, y1, .66)], b]] : far && k.b === TAIL ? [[a, [a[0] + dx * .55, a[1]], [b[0], mix(b[1], a[1], .55)], b]] : k.b === TAIL ? [[a, [a[0] + dx * .5, a[1]], [low[0] - dx * .45, low[1]], low], [low, [low[0] + o, low[1]], [b[0] + o, b[1]], b]] : [[a, [a[0] + dx * .5, a[1]], [b[0] - dx * .5, b[1]], b]];
+      k.c = k.under ? [[a, [a[0] + dx * .3, mix(y0, y1, .66)], [b[0] - dx * .3, mix(y0, y1, .66)], b]] : far && k.b.top && !k.a.top ? [[a, [a[0] + dx * .55, a[1]], [b[0], mix(b[1], a[1], .55)], b]] : k.b === TAIL ? [[a, [a[0] + dx * .5, a[1]], [low[0] - dx * .45, low[1]], low], [low, [low[0] + o, low[1]], [b[0] + o, b[1]], b]] : [[a, [a[0] + dx * .5, a[1]], [b[0] - dx * .5, b[1]], b]];
       const d = k.c.map(([p, q, r, s], i) => `${i ? '' : `M${p}`}C${q} ${r} ${s}`).join(''); k.base.setAttribute('d', d); k.shine.setAttribute('d', d);
     }
     /* 每条关系是一根金属；最后一根是断着的那一段，平时没有，拉了才有 */
