@@ -44,7 +44,7 @@ def cut(font: Path, text: str) -> bytes:
 
 def pack(page: Path) -> str:
     source = page.read_text(encoding="utf-8")
-    text = html.unescape(source) + "0123456789“”‘’—…·前"
+    text = html.unescape(source) + "0123456789“”‘’—…·前公元"
     cache: dict[Path, str] = {}
 
     def font(match: re.Match, folder: Path) -> str:

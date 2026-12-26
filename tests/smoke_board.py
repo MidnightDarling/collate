@@ -13,10 +13,12 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "skills" / "board"
 FELLAH = (ROOT / "examples" / "fellah.html").read_text(encoding="utf-8")
+HOMER = (ROOT / "examples" / "homer.html").read_text(encoding="utf-8")
 
 
 def run(script: str, *args: object) -> subprocess.CompletedProcess:
@@ -61,6 +63,20 @@ BROKEN = {
     "一个链接都没有": [("<dialog", "<div"), ("</dialog>", "</div>")],
 }
 
+# The same, for a long page that slides and zooms.
+BROKEN_LONG = {
+    "要有 .zoom": [('class="zoom"', 'class="x"')],
+    "要有 .zoom，里面放": [('aria-label="缩小"', 'aria-label="缩小" hidden'), ('<button class="tag" type="button" aria-label="放大">+</button></div>', "</div>")],
+    "前面加载 long.js": [('<script src="../assets/long.js"></script>\n<script src="../assets/board.js"></script>', '<script src="../assets/board.js"></script>\n<script src="../assets/long.js"></script>')],
+    "virgil 不要写 data-at": [('data-id="virgil"', 'data-id="virgil" data-at=".1"')],
+    "加载 long.js": [('<script src="../assets/long.js"></script>', "")],
+    "data-open-small 要写两个年份": [('data-open-small="350 1650"', 'data-open-small="1650 350"')],
+    "homer 缺 data-year": [('data-id="homer" data-year="-700"', 'data-id="homer"')],
+    "（-700）要落在尺子上": [('data-since="-750"', 'data-since="-600"')],
+    "接的是比它晚的 chapman": [('data-id="chapman" data-year="1598"', 'data-id="chapman" data-year="1611"')],
+    "缺 data-h": [('data-id="virgil" data-year="-19" data-top', 'data-id="virgil" data-year="-19"')],
+}
+
 # A break across the turn of the era: 44 BC to AD 14 is 57 years, there is no year 0.
 ERA = [
     ('data-since="1900" data-until="2026" data-step="5" data-ten="50" data-label="1900  1950 2000"',
@@ -82,18 +98,18 @@ def era_page() -> str:
 
 
 def check_rules(td: Path) -> None:
-    page = td / "page.html"
-    for message, pairs in BROKEN.items():
-        page.write_text(swap(FELLAH, *pairs), encoding="utf-8")
-        r = run("check.py", page)
-        expect(r.returncode == 1 and message in r.stdout, f"should report {message!r}", r.stdout + r.stderr)
-    for name, text in {
-        "a page across the era": era_page(),
-        "self-closing tags": swap(FELLAH, ("</b><small>1914", "</b><br/><small>1914")),
-    }.items():
+    def judge(text: str) -> subprocess.CompletedProcess:
+        page = Path(tempfile.mkdtemp(dir=td)) / "page.html"
         page.write_text(text, encoding="utf-8")
-        r = run("check.py", page)
-        expect(r.returncode == 0, f"{name} should pass", r.stdout + r.stderr)
+        return run("check.py", page)
+
+    broken = {**{m: swap(FELLAH, *p) for m, p in BROKEN.items()}, **{m: swap(HOMER, *p) for m, p in BROKEN_LONG.items()}}
+    sound = {"a page across the era": era_page(), "self-closing tags": swap(FELLAH, ("</b><small>1914", "</b><br/><small>1914"))}
+    with ThreadPoolExecutor(4) as pool:
+        for message, r in zip(broken, pool.map(judge, broken.values())):
+            expect(r.returncode == 1 and message in r.stdout, f"should report {message!r}", r.stdout + r.stderr)
+        for name, r in zip(sound, pool.map(judge, sound.values())):
+            expect(r.returncode == 0, f"{name} should pass", r.stdout + r.stderr)
 
 
 def check_pack(td: Path) -> None:
@@ -122,7 +138,7 @@ def check_pack(td: Path) -> None:
         print("  skipped: font contents (no fonttools or brotli)")
         return
     fonts = [TTFont(io.BytesIO(base64.b64decode(b))).getBestCmap() for b in re.findall(r"data:font/woff2;base64,([^\")]+)", packed)]
-    for c in "西夏前A":
+    for c in "西夏前公A":
         expect(any(ord(c) in f for f in fonts), f"no packed font has {c}")
 
 
@@ -142,17 +158,41 @@ setTimeout(() => { note('rest'); window.board?.pull(1); }, 1500); setTimeout(() 
 </script>"""
 
 
+# On a long page: nothing may cross the break, the view must move, and labels must sit by their own points.
+LONG_PROBE = """<script>
+setTimeout(() => {
+  const far = board.far, plot = document.querySelector('.plot'), out = {}, span = () => { const [a, b] = far.view(); return b - a; };
+  const [head, tail] = [...document.querySelectorAll('.ends [data-id]')].map((b) => far.x(+b.dataset.year)), line = +document.querySelector('.plot circle').getAttribute('cy');
+  out.crossed = [...document.querySelectorAll('.plot svg path.base')].filter((p) => p.getAttribute('d') && !p.hasAttribute('pathLength')).filter((p) => { const n = p.getTotalLength(); return Array.from({ length: 200 }, (_, i) => p.getPointAtLength(n * i / 199)).some((q) => q.x > head + 40 && q.x < tail - 40 && Math.abs(q.y - line) < 12); }).length;
+  out.full = span(); document.querySelector('.zoom button:last-child').click();
+  setTimeout(() => {
+    out.near = span(); const from = far.view()[0], box = plot.getBoundingClientRect(), y = box.bottom - 20;
+    const fire = (type, x) => plot.dispatchEvent(new PointerEvent(type, { pointerId: 1, clientX: x, clientY: y, bubbles: true, cancelable: true }));
+    plot.setPointerCapture = () => {}; fire('pointerdown', 900); for (const x of [800, 700, 600]) fire('pointermove', x); setTimeout(() => fire('pointerup', 600), 200); /* a pause, so that no momentum helps */
+    const width = plot.clientWidth - 2 * parseFloat(getComputedStyle(document.querySelector('.board')).paddingLeft);
+    setTimeout(() => {
+      out.slid = (far.view()[0] - from) / span() * width;
+      out.loose = [...document.querySelectorAll('.plot [data-id]')].filter((b) => { const t = b.closest('.ends') ? b : b.querySelector('span'); if (t.classList.contains('is-away')) return false; const r = t.getBoundingClientRect(), x = far.x(+b.dataset.year); return Math.abs((t.classList.contains('is-left') ? r.right - x : x - r.left) - 6) > 2; }).length;
+      document.querySelector('.bar > .tag').click(); out.opened = document.querySelector('dialog').open; document.querySelector('dialog').close(); /* no click followed the drag */
+      document.querySelector('[data-id="wilson"]').focus(); out.pushed = document.querySelector('.board').scrollLeft;
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: '0', bubbles: true })); setTimeout(() => { out.back = span(); document.documentElement.dataset.long = JSON.stringify(out); }, 900);
+    }, 900);
+  }, 900);
+}, 2500);
+</script>"""
+
+
 def visit(chrome: str, td: Path, text: str, before: str = "") -> dict:
     """Open a page with no network, pull the break shut, and report what it showed."""
-    text = re.sub(r'(href|src)="(?:\.\./assets/)?((?:board|metal)\.(?:css|js))"', lambda m: f'{m[1]}="{(ROOT / "assets" / m[2]).as_uri()}"', text)
-    page = td / "visit.html"
+    text = re.sub(r'(href|src)="(?:\.\./assets/)?((?:board|metal|long)\.(?:css|js))"', lambda m: f'{m[1]}="{(ROOT / "assets" / m[2]).as_uri()}"', text)
+    page = Path(tempfile.mkdtemp(dir=td)) / "visit.html"
     page.write_text(text.replace("<body>", f"<body>{before}{PROBE}", 1), encoding="utf-8")
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
         r = subprocess.run([chrome, "--headless", "--no-first-run", f"--user-data-dir={profile}", "--window-size=1440,900", "--host-resolver-rules=MAP * ~NOTFOUND",
-                            "--enable-unsafe-swiftshader", "--virtual-time-budget=7000", "--dump-dom", page.as_uri()], capture_output=True, text=True, timeout=60)
+                            "--enable-unsafe-swiftshader", "--virtual-time-budget=7000", "--dump-dom", page.as_uri()], capture_output=True, text=True, timeout=180)
     tag = re.search(r"<html[^>]*>", r.stdout)
     expect(bool(tag), "the browser returned no page", r.stderr[-400:])
-    data = {k: html.unescape(v) for k, v in re.findall(r'data-(error|rest|done)="([^"]*)"', tag[0])}
+    data = {k: html.unescape(v) for k, v in re.findall(r'data-(error|rest|done|long)="([^"]*)"', tag[0])}
     expect("error" not in data, "the page threw an error", data.get("error", ""))
     expect("rest" in data and "done" in data, "the page never settled", tag[0])
     return {k: json.loads(v) for k, v in data.items()}
@@ -163,16 +203,27 @@ def check_pages(td: Path) -> None:
     if not chrome:
         print("  skipped: pages in a browser (no Chrome or Chromium found; set COLLATE_BROWSER)")
         return
-    for sample in sorted((ROOT / "examples").glob("*.html")):
-        text = sample.read_text(encoding="utf-8")
-        gap = re.search(r'class="sum"><b>(\d+)', text)[1]
-        seen = visit(chrome, td, text)
-        expect(seen["rest"][0] == gap and seen["done"][0] == "0" and seen["done"][2] is True, f"{sample.name} did not close its break", str(seen))
-    seen = visit(chrome, td, era_page())
+    samples = {p.name: p.read_text(encoding="utf-8") for p in sorted((ROOT / "examples").glob("*.html"))}
+    nogl = "<script>HTMLCanvasElement.prototype.getContext = () => null;</script>"
+    with ThreadPoolExecutor(3) as pool:  # each page gets its own browser and folder
+        shown = {name: pool.submit(visit, chrome, td, text) for name, text in samples.items()}
+        era = pool.submit(visit, chrome, td, era_page())
+        walk = pool.submit(visit, chrome, td, HOMER, LONG_PROBE)
+        plain = pool.submit(visit, chrome, td, FELLAH, nogl)
+    for name, job in shown.items():
+        gap, seen = re.search(r'class="sum"><b>(\d+)', samples[name])[1], job.result()
+        expect(seen["rest"][0] == gap and seen["done"][0] == "0" and seen["done"][2] is True, f"{name} did not close its break", str(seen))
+    seen = era.result()
     expect(seen["rest"][0] == "57", "44 BC to AD 14 should show 57", str(seen))
     expect(seen["rest"][4].strip() == "前 50 前 20 10", "the ruler labels are wrong", str(seen))
-    seen = visit(chrome, td, FELLAH, "<script>HTMLCanvasElement.prototype.getContext = () => null;</script>")
-    expect(seen["rest"][3] != "none", "without WebGL the plain lines should show", str(seen))
+    seen = walk.result().get("long")
+    expect(bool(seen), "the long page never finished its walk")
+    expect(seen["crossed"] == 0, "a line runs across the break", str(seen))
+    expect(seen["near"] < seen["full"] * 0.7 and abs(seen["slid"] - 300) < 3 and abs(seen["back"] - seen["full"]) < 2, "zooming or sliding does not work", str(seen))
+    expect(seen["opened"] is True, "the first tap after a drag is swallowed", str(seen))
+    expect(seen["pushed"] == 0, "focus on a far point pushes the page away", str(seen))
+    expect(seen["loose"] == 0, "a label left its point", str(seen))
+    expect(plain.result()["rest"][3] != "none", "without WebGL the plain lines should show")
 
 
 def main() -> int:

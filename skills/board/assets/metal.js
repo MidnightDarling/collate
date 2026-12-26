@@ -63,9 +63,9 @@ void main(){ float s=q.x, v=q.y; if(s<0.||s>uFront+3.) discard;
     return {
       lines(list) {
         scale = Math.min(devicePixelRatio || 1, 2); size = [canvas.clientWidth, canvas.clientHeight];
-        canvas.width = Math.round(size[0] * scale); canvas.height = Math.round(size[1] * scale); gl.viewport(0, 0, canvas.width, canvas.height);
+        const [w, h] = size.map((v) => Math.round(v * scale)); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } gl.viewport(0, 0, w, h);
         let first = 0; const made = list.map(ribbon); parts = made.map(({ length, count }) => { const p = { length, count, first }; first += count; return p; });
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(made.flatMap((m) => m.out)), gl.STATIC_DRAW); return parts.map((p) => p.length);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(made.flatMap((m) => m.out)), gl.DYNAMIC_DRAW); return parts.map((p) => p.length);
       },
       draw(states, { lamp, time }) {
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);

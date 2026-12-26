@@ -26,6 +26,8 @@ class Page(HTMLParser):
         self.range: dict = {}
         self.text = {"sum": "", "side": "", "tale": ""}
         self.links = 0
+        self.zoom = 0
+        self.scripts: list[str] = []
         self._open: list[tuple[str, set]] = []
 
     def _inside(self, name: str) -> bool:
@@ -40,6 +42,9 @@ class Page(HTMLParser):
             self.read = a
         if a.get("type") == "range":
             self.range = a
+        self.zoom += tag == "button" and self._inside("zoom")
+        if tag == "script":
+            self.scripts.append(a.get("src", "").rsplit("/", 1)[-1])
         if "data-id" in a:
             self.points.append(a)
             if self._inside("ends"):
@@ -99,6 +104,8 @@ def check_gap(page: Page) -> list[str]:
 
 def check_ruler(page: Page) -> list[str]:
     since, until, step, ten = (whole(page.plot.get(f"data-{k}")) for k in ("since", "until", "step", "ten"))
+    if "data-long" in page.plot and None not in (since, until):
+        return check_long(page, since, until)
     if None in (since, until, step, ten):
         return ["尺子缺 data-since、data-until、data-step 或 data-ten"]
     out = []
@@ -131,6 +138,27 @@ def check_ruler(page: Page) -> list[str]:
     return out
 
 
+def check_long(page: Page, since: int, until: int) -> list[str]:
+    """长历史的刻度自己会换，只看年份在不在尺子上、两样要紧的东西在不在。"""
+    out = [] if since < until else [f"data-since（{since}）要早于 data-until（{until}）"]
+    out += [] if page.zoom == 2 else ["长历史要有 .zoom，里面放缩小、放大两个按钮"]
+    out += [] if "long.js" in page.scripts[: page.scripts.index("board.js") if "board.js" in page.scripts else 0] else ["长历史要在 board.js 前面加载 long.js"]
+    for key in ("data-open", "data-open-small"):
+        if key in page.plot:
+            pair = [whole(y) for y in page.plot[key].split()]
+            if len(pair) != 2 or None in pair or not since <= pair[0] < pair[1] <= until:
+                out.append(f"{key} 要写两个年份，从早到晚，都在尺子上")
+    for p in page.points:
+        year = whole(p.get("data-year"))
+        if not year:
+            out.append(f"{p['data-id']} 缺 data-year，要写整数，没有 0 年")
+        elif "data-at" in p:
+            out.append(f"{p['data-id']} 不要写 data-at，长历史按年份来摆")
+        elif not since <= year <= until:
+            out.append(f"{p['data-id']}（{year}）要落在尺子上（{since} 到 {until}）")
+    return out
+
+
 def check_points(page: Page) -> list[str]:
     ids, out = [p["data-id"] for p in page.points], []
     out += [f"data-id 重复：{i}" for i in sorted({i for i in ids if ids.count(i) > 1})]
@@ -143,7 +171,9 @@ def check_points(page: Page) -> list[str]:
                     out.append(f"{name} 的 {key} 指向不存在的 {target}")
                 if target == name:
                     out.append(f"{name} 的 {key} 指向了自己")
-        if p not in page.ends and not p.get("data-h"):
+                if (year := whole(p.get("data-year"))) and any(whole(q.get("data-year")) and int(q["data-year"]) > year for q in page.points if q["data-id"] == target):
+                    out.append(f"{name}（{year}）接的是比它晚的 {target}")
+        if p not in page.ends and not p.get("data-h") and "data-top" not in p:
             out.append(f"{name} 缺 data-h")
     return out
 

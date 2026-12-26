@@ -77,5 +77,11 @@ dialog::backdrop { background: #0a0a0bb8; } dialog h2 { color: var(--hi); font-s
 }
 @media (min-width: 701px) and (max-height: 820px) { :root { --pad: 2.5rem; --big: 4.25rem; } .board { min-height: max(100svh, 560px); } .read { min-height: calc(var(--big) + 4.8rem); } }
 i { font-style: normal; }
-html:not(.is-on) .board { height: auto; display: block; overflow: visible; } html:not(.is-on) :is(.tank, .plot canvas, .years, .row) { display: none; } html:not(.is-on) :is(.dot, .ends, .dot span) { position: static; width: auto; height: auto; display: block; } html:not(.is-on) .plot small { margin-left: .6rem; } html:not(.is-on) .plot button { display: block; margin-top: 1.2rem; } html:not(.is-on) .plot [data-tale]::after { content: attr(data-tale); display: block; color: var(--mid); }
+/* 长历史：图铺到屏幕两边，能滑，能放大缩小 */
+.board.is-long { overflow: clip; } .is-long { --edge: max(var(--pad), (100vw - 1900px) / 2); }
+.is-long .plot, .is-long .years { margin-inline: calc(var(--edge) * -1); touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; } .is-long .plot.is-held, .is-long .plot.is-held * { cursor: grabbing; }
+.is-long .dot span, .is-long .ends button { position: absolute; left: 0; top: 0; right: auto; justify-items: start; text-align: left; width: max-content; white-space: nowrap; transition: opacity .3s; } .is-long .dot span { transition: opacity .3s, transform .25s; } .is-long :is(.dot span, .ends button).is-left { justify-items: end; text-align: right; }
+.is-long .ends { display: block; } .is-long :is(.dot span, .ends button, .row).is-away { opacity: 0; pointer-events: none; } .is-long .row { transition: opacity .3s; pointer-events: none; }
+.bar { display: flex; align-items: center; gap: .6rem; } .zoom { display: flex; gap: .6rem; } .zoom .tag { width: 2.4rem; padding-inline: 0; text-align: center; font-family: "Board Latin", system-ui, sans-serif; } .tag:disabled { opacity: .35; cursor: default; }
+html:not(.is-on) .board { height: auto; display: block; overflow: visible; } html:not(.is-on) :is(.tank, .plot canvas, .years, .row, .zoom) { display: none; } html:not(.is-on) :is(.dot, .ends, .dot span) { position: static; width: auto; height: auto; display: block; } html:not(.is-on) .plot small { margin-left: .6rem; } html:not(.is-on) .plot button { display: block; margin-top: 1.2rem; text-align: left; } html:not(.is-on) .plot [data-tale]::after { content: attr(data-tale); display: block; color: var(--mid); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

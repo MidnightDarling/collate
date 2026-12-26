@@ -1,6 +1,6 @@
 ---
 name: board
-description: This skill should be used when someone wants to think through a piece of history and see it as one matte black board, starting from a remembered sentence, a word, a person or a paper. Triggers include "做一块板", "把这段历史画出来", "这个词是怎么来的", "这句话最早是谁说的", "换一段历史", "填五格", "map where this word came from", "make a history board". It covers talking the question through, checking sources, filling the five boxes, and building the page. Not for OCR, proofreading or Word export.
+description: This skill should be used when someone wants to think through a piece of history and see it as one matte black board, starting from a remembered sentence, a word, a person or a paper. Triggers include "做一块板", "把这段历史画出来", "这个词是怎么来的", "这句话最早是谁说的", "换一段历史", "填五格", "做一幅长卷", "文学史", "map where this word came from", "make a history board". It covers talking the question through, checking sources, filling the five boxes, and building the page. Not for OCR, proofreading or Word export.
 ---
 
 # board
@@ -9,7 +9,7 @@ description: This skill should be used when someone wants to think through a pie
 
 入口可以很小，一句听来就忘不掉的话就够了。成品是一张网页，加一份 Markdown 笔记。板子的样子已经定好，每次只换内容。
 
-先打开两块样板看一眼，再动手：`examples/fellah.html`（一个词怎么变成骂人的话）和 `examples/tangut.html`（一种没人会读的文字）。
+先打开样板看一眼，再动手：`examples/fellah.html`（一个词怎么变成骂人的话）、`examples/tangut.html`（一种没人会读的文字），跨度上千年的看 `examples/homer.html`（谁读得了荷马的原文）。
 
 ## 顺序
 
@@ -17,14 +17,14 @@ description: This skill should be used when someone wants to think through a pie
 2. **查。** 先找原文，再找研究。只有转述、找不到原文的，记下来，不当事实用。
 3. **填五格。** 写进笔记 `notes.md`，格式见下。五格没填满，不开网页。
 4. **上板。** 把 `assets/` 整个复制到新文件夹，`blank.html` 改名，照五格填。
-5. **看。** 跑 `scripts/check.py`，再在真浏览器里看电脑和手机两种宽度，把断口拉一遍。
+5. **看。** 跑 `scripts/check.py`，再在真浏览器里看电脑和手机两种宽度，把断口拉一遍。长卷还要滑到头、放到最大。
 6. **收。** 用 `scripts/pack.py` 打成单文件，连同笔记一起交出去。
 
 ## 五格
 
 ### ① 有谁
 
-挑六到八个点，每个点是一个人、一本书、一块碑，或一个词的一种写法。多了就看不见线。
+挑六到八个点，每个点是一个人、一本书、一块碑，或一个词的一种写法。多了就看不见线。跨度上千年的可以做成长卷，见下面“长卷”。
 
 每个点写四样：年份、名字、是谁、一句话。那句话讲这个人**做了什么**，不讲他多重要。
 
@@ -95,9 +95,19 @@ author: <真正写的人或模型>
 
 记住三条：
 
-- 只改 HTML，不改 `board.css`、`board.js`、`metal.js`。内容装不下，先删内容。
+- 只改 HTML，不改 `board.css`、`board.js`、`long.js`、`metal.js`。内容装不下，先删内容。
 - 每句说明在电脑上只占一行，四十九个字以内，一个字母或数字算半个。
 - 点和标签挤在一起时，调 `data-h`（上下）和 `--x`、`--y`（标签），年份不许挪。
+
+## 长卷
+
+跨度上千年、点超过十个的历史，做成能左右滑动、放大缩小的长卷。五格不变，多三条规矩：
+
+- **还是只问一件事。** “西方文学史”太大，“谁读得了荷马的原文”才做得成一块板。先找到那个断口，再挑点。
+- **最上面一行可以坐很多人。** 说自己的、读得了原文的都坐上去，线就会贴着这一行往前流，流到断口停住。没有线能从断口上面过去，板子会让它从底下绕。
+- **标签自己让位。** 拉远时只留放得下的，凑近了其余的才出来。最要紧的几个加 `data-big`，它们先占位置。
+
+点控制在三十个以内，每个照样要有出处。写法见 `references/fill.md` 的“长卷”。
 
 ## 样子
 

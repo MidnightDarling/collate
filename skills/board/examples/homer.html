@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从荷马往下</title>
+<meta name="description" content="两千七百年的西方文学，只问一件事：谁读得了荷马的原文，谁只听说过他。">
+<link rel="stylesheet" href="../assets/board.css">
+</head>
+<body>
+<main class="board">
+  <header class="head"><h1>从荷马往下</h1><div class="bar"><div class="zoom"><button class="tag" type="button" aria-label="缩小">−</button><button class="tag" type="button" aria-label="放大">+</button></div><button class="tag" type="button">出处</button></div></header>
+  <section class="read" aria-live="polite" data-wait="还读不到荷马" data-done="又读到荷马了" data-done-tale="接上这一段的是皮拉托。薄伽丘说，拉丁人里头一个私下听他讲《伊利亚特》的，就是自己。">
+    <p class="sum"><b>836</b><span class="unit">年</span><span class="side">拉丁世界读不到荷马</span></p>
+    <p class="tale">约 524 年，波爱修斯在狱中还引着荷马的希腊文。下一个把全诗译出来的，我们查到 1360 年。</p>
+  </section>
+  <section class="plot" data-long data-since="-750" data-until="2026" data-open-small="350 1650">
+    <canvas aria-hidden="true"></canvas>
+    <svg aria-hidden="true"><defs><radialGradient id="sheen" gradientUnits="userSpaceOnUse" r="290"><stop offset="0" stop-color="#fff"/><stop offset=".16" stop-color="#f4f1ff"/><stop offset=".34" stop-color="#b9c4ff" stop-opacity=".92"/><stop offset=".52" stop-color="#ffc9b0" stop-opacity=".62"/><stop offset=".72" stop-color="#a9e6d4" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs></svg>
+    <p class="row" aria-hidden="true">读得了原文</p>
+    <p class="row under" aria-hidden="true">读不了原文，或在别处抄书</p>
+    <div class="ends">
+      <button type="button" data-id="boethius" data-year="524" data-from="homer" data-when="约 524" data-who="波爱修斯，在狱中" data-tale="他在狱中写书，五次引荷马的希腊文。是从全诗里来，还是从摘抄里来，学者还在争。"><b lang="la">Consolatio</b><small>约 524 <i>波爱修斯</i></small></button>
+      <button type="button" data-id="pilato" data-year="1360" data-from="petrarch" data-when="1360" data-who="皮拉托，佛罗伦萨" data-tale="他住在薄伽丘家里，把荷马逐字译成拉丁文，写在希腊文的行间。五年后，他在海上被雷劈死。"><b lang="it">Leonzio Pilato</b><small>1360 <i>皮拉托</i></small></button>
+    </div>
+    <div class="tank"><input type="range" min="0" max="836" value="0" aria-label="从 524 拉到 1360"></div>
+    <button class="dot" type="button" data-id="homer" data-year="-700" data-top data-when="约前 700" data-who="荷马" data-tale="一切从这里开始，却没人说得准他是谁。两部诗是不是出自同一个人，到今天也没有定论。" data-big><span><b lang="grc">Ἰλιάς</b><small>约前 700 <i>荷马</i></small></span></button>
+    <button class="dot" type="button" data-id="virgil" data-year="-19" data-top data-from="homer" data-when="前 19" data-who="维吉尔" data-tale="有人骂他偷荷马。据说他回答：你们也偷一行试试，从赫拉克勒斯手里抢棍子都比这容易。" data-big><span><b lang="la">Aeneis</b><small>前 19 <i>维吉尔</i></small></span></button>
+    <button class="dot" type="button" data-id="ilias" data-year="65" data-h=".46" data-from="homer" data-when="约 65" data-who="拉丁文节本" data-tale="用一千零七十行拉丁文讲完《伊利亚特》。十世纪末起，学校里读的“荷马”就是它。"><span><b lang="la">Ilias Latina</b><small>约 65 <i>节本</i></small></span></button>
+    <button class="dot" type="button" data-id="augustine" data-year="397" data-h=".2" data-from="virgil" data-when="约 397" data-who="奥古斯丁" data-tale="小时候学希腊文，他恨透了，荷马读来是苦的。可是读到维吉尔写狄多自尽，他哭了。"><span><b lang="la">Confessiones</b><small>约 397 <i>奥古斯丁</i></small></span></button>
+    <button class="dot" type="button" data-id="venetus" data-year="950" data-h=".34" data-from="homer" data-when="约 950" data-who="一部拜占庭抄本" data-tale="希腊语世界一直在读荷马，断的是拉丁世界。这部抄本缺的几页，五百年后由贝萨里翁亲手补上。"><span><b lang="la">Venetus A</b><small>约 950 <i>拜占庭</i></small></span></button>
+    <button class="dot" type="button" data-id="benoit" data-year="1165" data-h=".8" data-when="约 1165" data-who="伯努瓦，特洛伊传奇" data-tale="他说荷马的书不可信：这个人在特洛伊战争之后一百年才出生，什么也没看见。"><span><b lang="fr">Roman de Troie</b><small>约 1165 <i>伯努瓦</i></small></span></button>
+    <button class="dot" type="button" data-id="otranto" data-year="1201" data-h=".55" data-from="homer" data-when="1201" data-who="帕拉加诺斯，意大利南端" data-tale="这里的人说希腊语，还在抄《奥德赛》。帕拉加诺斯抄到最后，在书尾题了几行诗。"><span><b lang="grc">Ὀδύσσεια</b><small>1201 <i>奥特朗托</i></small></span></button>
+    <button class="dot" type="button" data-id="dante" data-year="1314" data-h=".24" data-from="virgil" data-when="约 1314" data-who="但丁，《神曲》" data-tale="他称荷马为诗人之王，让他执剑走在最前面。可是他也写过，荷马从没译成拉丁文。" data-big data-end><span><b lang="it">Commedia</b><small>约 1314 <i>但丁</i></small></span></button>
+    <button class="dot" type="button" data-id="petrarch" data-year="1354" data-h=".5" data-from="homer augustine" data-maybe="ilias" data-when="1354" data-who="彼特拉克，一封信" data-tale="朋友送他一部希腊文的荷马，他读不懂，常常抱着书叹气：“你的荷马对我是哑的，或者我对他是聋的。”"><span><b lang="la">Familiares</b><small>1354 <i>彼特拉克</i></small></span></button>
+    <button class="dot" type="button" data-id="chaucer" data-year="1385" data-h=".8" data-from="benoit dante" data-when="约 1385" data-who="乔叟" data-tale="他照着薄伽丘的书写特洛伊，却只字不提薄伽丘，说是从一个叫洛利乌斯的人那里看来的。"><span><b lang="en">Troilus and Criseyde</b><small>约 1385 <i>乔叟</i></small></span></button>
+    <button class="dot" type="button" data-id="print" data-year="1488" data-top data-maybe="pilato" data-when="1488" data-who="佛罗伦萨，第一部印本" data-tale="荷马第一次用希腊文印出来。校书的是希腊人卡尔孔狄利斯，出钱的是内利兄弟。"><span><b lang="la">Homeri Opera</b><small>1488 <i>佛罗伦萨</i></small></span></button>
+    <button class="dot" type="button" data-id="montaigne" data-year="1580" data-h=".2" data-from="virgil" data-when="1580" data-who="蒙田" data-tale="荷马和维吉尔谁更好？他说，留给两个都认识的人去比：“我只认识其中一个。”"><span><b lang="fr">Essais</b><small>1580 <i>蒙田</i></small></span></button>
+    <button class="dot" type="button" data-id="chapman" data-year="1598" data-top data-maybe="print" data-when="1598" data-who="查普曼，英译荷马" data-tale="先印出七卷，1611 年才出齐《伊利亚特》。最后十二卷，他说自己译了不到十五个星期。"><span><b lang="en">Seaven Bookes</b><small>1598 <i>查普曼</i></small></span></button>
+    <button class="dot" type="button" data-id="shakespeare" data-year="1609" data-h=".74" data-from="chaucer" data-maybe="chapman" data-when="1609" data-who="莎士比亚" data-tale="本·琼森说他“拉丁文不多，希腊文更少”。故事来自乔叟，决斗那一场，可能来自查普曼。" data-big><span><b lang="en">Troilus and Cressida</b><small>1609 <i>莎士比亚</i></small></span></button>
+    <button class="dot" type="button" data-id="milton" data-year="1667" data-top data-from="virgil" data-maybe="print" data-when="1667" data-who="弥尔顿" data-tale="据说荷马他几乎背得下来。失明以后，他让女儿念希腊文给他听，她们不懂自己念的是什么。"><span><b lang="en">Paradise Lost</b><small>1667 <i>弥尔顿</i></small></span></button>
+    <button class="dot" type="button" data-id="dacier" data-year="1716" data-top data-maybe="print" data-when="1716" data-who="达西耶夫人，法译荷马" data-tale="小时候父亲教兄弟读书，她在一旁绣花，悄悄替他答出了难题。父亲这才决定也教她。"><span><b lang="fr">L’Odyssée</b><small>1716 <i>达西耶夫人</i></small></span></button>
+    <button class="dot" type="button" data-id="goethe" data-year="1774" data-top data-maybe="print" data-when="1774" data-who="歌德，《少年维特》" data-tale="维特散步时带着一本小荷马。到了十月，他写道：“莪相在我心里挤走了荷马。”"><span><b lang="de">Werther</b><small>1774 <i>歌德</i></small></span></button>
+    <button class="dot" type="button" data-id="lamb" data-year="1808" data-h=".58" data-from="chapman" data-when="1808" data-who="兰姆，写给孩子" data-tale="他在信里承认，这本书不是从希腊文来的，来自一个更老的译本，译者是“一个叫查普曼的”。"><span><b lang="en">The Adventures of Ulysses</b><small>1808 <i>兰姆</i></small></span></button>
+    <button class="dot" type="button" data-id="keats" data-year="1816" data-h=".22" data-from="chapman" data-when="1816" data-who="济慈" data-tale="借来一本查普曼译的荷马，和朋友读到天亮。上午十点，这首诗已经放在朋友的早餐桌上。"><span><b lang="en">the realms of gold</b><small>1816 <i>济慈</i></small></span></button>
+    <button class="dot" type="button" data-id="tolstoy" data-year="1871" data-top data-maybe="print" data-when="1871" data-who="托尔斯泰，一封信" data-tale="四十二岁学希腊文。他说译本是煮开又蒸馏过的水，原文是冰牙的泉水，还带着阳光和木屑。"><span><b lang="ru">вода из ключа</b><small>1871 <i>托尔斯泰</i></small></span></button>
+    <button class="dot" type="button" data-id="kafka" data-year="1917" data-top data-maybe="print" data-when="1917" data-who="卡夫卡，《塞壬的沉默》" data-tale="学了六年希腊文，毕业口试的考题却是和同学一起偷抄来的。他说，塞壬有比歌声更可怕的武器：沉默。"><span><b lang="de">ihr Schweigen</b><small>1917 <i>卡夫卡</i></small></span></button>
+    <button class="dot" type="button" data-id="joyce" data-year="1922" data-h=".42" data-from="lamb dante" data-when="1922" data-who="乔伊斯" data-tale="“我连希腊文都不懂，别人却说我博学。”他小时候在学校读到尤利西斯，读的正是兰姆那本。" data-big><span><b lang="en">Ulysses</b><small>1922 <i>乔伊斯</i></small></span></button>
+    <button class="dot" type="button" data-id="woolf" data-year="1925" data-top data-maybe="print" data-when="1925" data-who="伍尔夫" data-tale="她读得了希腊文，却说谈“懂希腊文”是空话：我们不知道那些字怎么念，也不知道该在哪里笑。"><span><b lang="en">On Not Knowing Greek</b><small>1925 <i>伍尔夫</i></small></span></button>
+    <button class="dot" type="button" data-id="borges" data-year="1932" data-h=".62" data-from="chapman" data-when="1932" data-who="博尔赫斯，论荷马的译本" data-tale="他说，多亏自己“恰到好处地不懂希腊文”，《奥德赛》成了一整间各国译本的书店，从查普曼摆起。"><span><b lang="es">Las versiones homéricas</b><small>1932 <i>博尔赫斯</i></small></span></button>
+    <button class="dot" type="button" data-id="weil" data-year="1940" data-top data-maybe="print" data-when="1940" data-who="西蒙娜·薇依" data-tale="法国战败那年，她发表了这篇文章，诗句都是自己译的。她说《伊利亚特》真正的主角是力。"><span><b lang="fr">le poème de la force</b><small>1940 <i>薇依</i></small></span></button>
+    <button class="dot" type="button" data-id="walcott" data-year="1990" data-h=".74" data-from="joyce" data-when="1990" data-who="沃尔科特" data-tale="他把海伦和赫克托耳写成加勒比海岛上的人。有人问起荷马的两部诗，他说：“我从没读过。”"><span><b lang="en">Omeros</b><small>1990 <i>沃尔科特</i></small></span></button>
+    <button class="dot" type="button" data-id="wilson" data-year="2017" data-top data-from="dacier" data-maybe="print" data-when="2017" data-who="艾米莉·威尔逊，英译《奥德赛》" data-tale="行数和希腊文一样多。第一句是：“跟我说说一个复杂的人。”她把达西耶叫作自己的法国前辈。"><span><b lang="en">a complicated man</b><small>2017 <i>威尔逊</i></small></span></button>
+  </section>
+  <footer class="years" aria-hidden="true"></footer>
+</main>
+<dialog aria-labelledby="book">
+  <h2 id="book">出处</h2>
+  <ul>
+    <li>约前 700：成书年代有争论，见<a href="https://academic.oup.com/book/5662/chapter-abstract/148711258">M. L. West</a>。</li>
+    <li>前 19：<a href="https://penelope.uchicago.edu/thayer/l/roman/texts/suetonius/de_Poetis/Vergil*.html">苏维托尼乌斯《维吉尔传》</a>第 46 节，是后人转述的话。</li>
+    <li>约 65：<a href="https://www.cambridge.org/core/journals/classical-quarterly/article/casualties-of-the-latin-iliad/C759934FA522006148200557942DAA12">关于《拉丁伊利亚特》的研究</a>。彼特拉克读过一本署名荷马的小书，多半是它，所以画虚线。</li>
+    <li>约 397：<a href="https://faculty.georgetown.edu/jod/conf/text1.html">《忏悔录》</a>卷一第 13、14 章。</li>
+    <li>约 524：<a href="https://doi.org/10.1177/001258061012845202">Fournier《波爱修斯与荷马》</a>。五处希腊文当时也有摘抄本流传。</li>
+    <li>约 950：<a href="https://bibliotecanazionalemarciana.cultura.gov.it/archivio-eventi/un-capolavoro-al-mese-iliade/">威尼斯圣马可图书馆</a>。</li>
+    <li>约 1165：<a href="https://www.fabula.org/colloques/document3807.php">《特洛伊传奇》</a>第 45 至 56 行。</li>
+    <li>1201：<a href="https://digi.ub.uni-heidelberg.de/de/bpd/beschreibungen/cpgraec45.html">海德堡 Cod. Pal. graec. 45</a>。</li>
+    <li>约 1314：《地狱篇》第四歌 86 至 88 行；<a href="https://www.intratext.com/IXT/ITA0743/_P7.HTM">《飨宴》</a>第一卷第 7 章。<a href="https://www.treccani.it/enciclopedia/omero_(Enciclopedia-Dantesca)/">《但丁百科》</a>说他连拉丁文节本也没读过。</li>
+    <li>1354：<a href="https://www.cassiciaco.it/navigazione/scriptorium/testi%20medioevo/petrarca/familiares/lettera_XVIII_2.html">写给西盖罗斯的信</a>，年份是学者推定的。他随身带着<a href="https://sourcebooks.fordham.edu/source/petrarch-ventoux.asp">《忏悔录》</a>。</li>
+    <li>1360：<a href="https://www.treccani.it/enciclopedia/leonzio-pilato_%28Dizionario-Biografico%29/">《意大利人名辞典》皮拉托</a>；薄伽丘的话在<a href="https://www.oeaw.ac.at/kal/mythos/Bocc15.pdf">《异教诸神谱系》</a>卷十五第 7 章。全诗约 1362 年译完。</li>
+    <li>约 1385：<a href="https://www.agnesscott.edu/english/troilusandcriseyde/general-introduction.html">《特洛伊罗斯与克丽西达》导言</a>。</li>
+    <li>1488：<a href="https://data.cerl.org/istc/ih00300000">古版书目录 ih00300000</a>。没查到它用过皮拉托的本子，所以画虚线。</li>
+    <li>1580：<a href="https://fr.wikisource.org/wiki/Essais/Livre_II/Chapitre_36">《随笔》</a>卷二第 36 章。</li>
+    <li>1598：<a href="https://www.gutenberg.org/files/51355/51355-h/51355-h.htm">查普曼《伊利亚特》</a>序和跋。他也参考拉丁文译本。</li>
+    <li>1609：<a href="https://camws.org/meeting/2010/program/abstracts/03C2.Louden.pdf">Louden 论决斗一场</a>。是否真用了查普曼，学者还在争，所以画虚线。</li>
+    <li>1667：<a href="https://ebooks.regent-college.edu/Milton-Paradise-Lost-1777-M2/118/">1777 年版《失乐园》所附生平</a>。</li>
+    <li>1716：<a href="https://madamedacier.huma-num.fr/index.php/Premi%C3%A8re%20biographie%20de%20Madame%20Dacier">比雷特写的达西耶夫人传</a>，1721 年；<a href="https://gallica.bnf.fr/blog/04112020/anne-lefevre-epouse-dacier-pour-lamour-dhomere">法国国家图书馆的介绍</a>。</li>
+    <li>1774：<a href="https://www2.hs-augsburg.de/~harsch/germanica/Chronologie/18Jh/Goethe/goe_w224.html">《少年维特之烦恼》</a>10 月 12 日。</li>
+    <li>1808：<a href="https://papyras.com/books/the-works-of-charles-and-mary-lamb-volume-5-the-letters-of-charles-and/169/">兰姆的信</a>。</li>
+    <li>1816：<a href="https://lordbyron.org/monograph.php?doc=ChClark.1878&amp;select=Ch.Keats">克拉克的回忆</a>。</li>
+    <li>1871：<a href="https://rvb.ru/tolstoy/01text/vol_17_18/vol_18/0589.htm">托尔斯泰给费特的信</a>，1870 年底到 1871 年初。</li>
+    <li>1917：<a href="https://de.wikisource.org/wiki/Das_Schweigen_der_Sirenen">《塞壬的沉默》</a>，1931 年才出版，题目是布罗德加的；<a href="https://www.franzkafka.de/fundstuecke/kafka-mogelt-beim-abitur">抄考题的事</a>出自同学赫希特的回忆。</li>
+    <li>1922：<a href="https://www.classicsireland.com/1998/Dillon98.html">Dillon 论乔伊斯的希腊文</a>，引 1921 年 6 月 24 日的信。</li>
+    <li>1925：<a href="https://en.wikisource.org/wiki/The_Common_Reader/On_Not_Knowing_Greek">《论不懂希腊文》</a>。</li>
+    <li>1932：<a href="https://www.cervantesvirtual.com/descargaPdf/las-versiones-homericas/">《荷马的译本》</a>。</li>
+    <li>1940：<a href="https://fr.wikisource.org/wiki/La_Source_grecque/Texte_entier">《伊利亚特，或力量之诗》</a>。</li>
+    <li>1990：<a href="https://wrap.warwick.ac.uk/id/eprint/46005/1/WRAP_THESIS_Barnard_2012.pdf">Barnard 的论文</a>引 1990 年的访谈，也说这话不能全信。</li>
+    <li>2017：<a href="https://wwnorton.com/books/9780393356250">诺顿版《奥德赛》</a>；<a href="https://text.npr.org/572911215">第一句</a>；<a href="https://time.com/5008920/odyssey-translation-gender-history/">威尔逊谈女译者</a>。</li>
+  </ul>
+  <p>1488 年以后，最上面一行的虚线表示他们读的是印出来的希腊文；中间经过哪几版，没有一一去查。</p>
+  <p>只收了我们查过的二十九处。“读不到”说的是用拉丁文读写的人：节本一直有人读，意大利南部说希腊语的人也一直在抄。</p>
+  <p>Claude Opus 5.6，2026 年 12 月 26 日</p>
+  <form method="dialog"><button>关上</button></form>
+</dialog>
+
+<script src="../assets/metal.js"></script>
+<script src="../assets/long.js"></script>
+<script src="../assets/board.js"></script>
+</body>
+</html>
