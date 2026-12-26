@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>哈德良的一生</title>
+<meta name="description" content="1813 年，没有“我”。哈德良写过自己的一生，书丢了，之后讲他的都是别人。">
+<link rel="stylesheet" href="../assets/board.css">
+</head>
+<body>
+<main class="board">
+  <header class="head"><h1>哈德良的一生</h1><button class="tag" type="button">出处</button></header>
+  <section class="read" aria-live="polite" data-wait="还没有“我”" data-done="有人说“我”了" data-done-tale="替他说“我”的，是尤瑟纳尔。哈德良自己的那一份，只剩纸草上的十五行。">
+    <p class="sum"><b>1813</b><span class="unit">年</span><span class="side">没有“我”</span></p>
+    <p class="tale">哈德良写过自己的一生，书丢了。下一个用“我”讲他的，我们只查到 1951 年。</p>
+  </section>
+  <section class="plot" data-since="138" data-until="2026" data-step="50" data-ten="500" data-label="500 1000 1500 2000">
+    <canvas aria-hidden="true"></canvas>
+    <svg aria-hidden="true"><defs><radialGradient id="sheen" gradientUnits="userSpaceOnUse" r="290"><stop offset="0" stop-color="#fff"/><stop offset=".16" stop-color="#f4f1ff"/><stop offset=".34" stop-color="#b9c4ff" stop-opacity=".92"/><stop offset=".52" stop-color="#ffc9b0" stop-opacity=".62"/><stop offset=".72" stop-color="#a9e6d4" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs></svg>
+    <p class="row" aria-hidden="true">用“我”说</p>
+    <div class="ends">
+      <button type="button" data-id="self" data-year="138" data-from="life" data-when="138" data-who="哈德良，写给安敦宁" data-tale="“我离开这一生，不算太早，也不可怜。”他把一生写成一封信，留给继承人。这一年他死在巴亚，六十二岁。"><b lang="grc">ἀπαλλάσσομαι τοῦ βίου</b><small>138 <i>哈德良</i></small></button>
+      <button type="button" data-id="yourcenar" data-year="1951" data-from="dio augusta flaubert" data-maybe="papyrus" data-when="1951" data-who="尤瑟纳尔" data-tale="她说，用第一人称写，是为了尽量不要中间人，连她自己也不要。这本书，她断断续续写了二十多年。"><b lang="fr">Mémoires d’Hadrien</b><small>1951 <i>尤瑟纳尔</i></small></button>
+    </div>
+    <div class="tank"><input type="range" min="0" max="1813" value="0" aria-label="从 138 拉到 1951"></div>
+    <button class="dot" type="button" data-id="life" data-h=".34" data-when="76" data-who="生在罗马" data-tale="117 年他当上皇帝，之后常年在各省巡行。在不列颠，他修了一道墙，隔开罗马人和他们口中的野蛮人。" style="--x:-5px"><span><b lang="la">Hadrianus</b><small>76</small></span></button>
+    <button class="dot" type="button" data-id="antinous" data-year="130" data-at=".105" data-at-small=".05" data-h=".72" data-from="life" data-when="130" data-who="安提诺乌斯，尼罗河" data-tale="哈德良宠爱的少年，死在这条河里。史书说，皇帝哭得像个女人。他用这个名字建城，又把他奉成了神。" style="--x:-5px"><span><b lang="la">Antinous</b><small>130</small></span></button>
+    <button class="dot" type="button" data-id="dio" data-year="229" data-h=".68" data-from="self" data-when="约 229" data-who="狄奥，罗马史" data-tale="照哈德良自己写的，安提诺乌斯是掉进河里；狄奥说，真相是献祭。犹太战争的五十八万死者，也是他记的。" style="--x:-5px"><span><b lang="zh-Hans">照他自己写的</b><small>约 229 <i>狄奥</i></small></span></button>
+    <button class="dot" type="button" data-id="augusta" data-year="395" data-big data-h=".34" data-from="self" data-when="4 世纪末" data-who="《罗马君王传》" data-tale="它引过那本自传，也留下他临终的小诗：“小小的灵魂，游荡的，讨人喜欢的。”接着又说，人人都恨他。" style="--x:-6px;--y:16px"><span><b lang="la">Animula</b><small>4 世纪末 <i>《罗马君王传》</i></small></span></button>
+    <button class="dot" type="button" data-id="flaubert" data-year="1861" data-h=".46" data-when="1861" data-who="福楼拜，一封信" data-tale="“旧神已经不在，基督还没有来，有那么一刻，世上只有人。”尤瑟纳尔二十来岁读到，反复画线。" data-end style="--x:-5px"><span><b lang="fr">un moment unique</b><small>1861 <i>福楼拜</i></small></span></button>
+    <button class="dot" type="button" data-id="papyrus" data-year="1900" data-h=".73" data-from="self" data-when="1900" data-who="法尤姆，一张税单" data-tale="背面是老师抄的十五行，学生在下面又抄了五行，还抄错了字。哈德良的自传，留到今天的只有这些。" data-end style="--x:-5px"><span><b class="code">P. Fay. 19</b><small>1900 <i>格伦费尔</i></small></span></button>
+  </section>
+  <footer class="years" aria-hidden="true"></footer>
+</main>
+<dialog aria-labelledby="book">
+  <h2 id="book">出处</h2>
+  <ul>
+    <li>76、130：<a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Historia_Augusta/Hadrian/1*.html">《罗马君王传》哈德良传</a>第 1、11、14 章。</li>
+    <li>138：<a href="https://droitromain.univ-grenoble-alpes.fr/Constitutiones/Epistula1_DDBDP.gr.html">P. Fay. 19 的希腊文</a>。译文参照 <a href="https://doi.org/10.2143/as.25.0.2005852">Bollansée 1994</a>。是不是他的原话，学者有争论。</li>
+    <li>约 229：<a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/69*.html">狄奥《罗马史》第 69 卷</a>第 11、14 章。</li>
+    <li>4 世纪末：<a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Historia_Augusta/Hadrian/2*.html">《罗马君王传》哈德良传</a>第 16、25 章。成书年代有争论，那首诗也有人不信是他写的。</li>
+    <li>1861：<a href="https://flaubert.univ-rouen.fr/correspondance/correspondance/1861-de-gustave-flaubert-%C3%A0-edma-roger-des-genettes/">福楼拜给热奈特夫人的信</a>，年份是编者推定的。</li>
+    <li>1900：<a href="https://followinghadrian.com/2023/09/26/the-only-known-copy-of-hadrians-lost-autobiography-in-the-chicago-institute-for-the-study-of-ancient-cultures/">芝加哥藏的那张纸草</a>。没查到尤瑟纳尔用过它，所以画虚线。</li>
+    <li>1951：<a href="https://books.openedition.org/purh/1126?lang=en">尤瑟纳尔的创作笔记</a>，和<a href="https://fr.wikiquote.org/wiki/M%C3%A9moires_d%27Hadrien">“第一人称”那句的原文</a>。</li>
+  </ul>
+  <p>只收了我们查过的八处。“没有‘我’”说的是这八处之内。</p>
+  <p>Claude Opus 5.6，2026 年 12 月 25 日</p>
+  <form method="dialog"><button>关上</button></form>
+</dialog>
+<script src="../assets/metal.js"></script>
+<script src="../assets/board.js"></script>
+</body>
+</html>

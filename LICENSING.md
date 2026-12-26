@@ -28,6 +28,10 @@ CC BY 4.0 applies to human-readable reference and editorial material, including:
 - Authored artwork such as `assets/**/*.png` and `assets/**/*.jpg`
 - Markdown prose elsewhere, except `SKILL.md`
 
+### SIL Open Font License 1.1
+
+The fonts under `skills/board/assets/fonts/**` are third-party work and stay entirely under the SIL Open Font License 1.1. See [OFL.txt](skills/board/assets/fonts/OFL.txt). The same holds for the font data inside pages packed by `skills/board/scripts/pack.py`.
+
 ## Ambiguity Rule
 
 If a file is imported, executed, or mechanically parsed by code, treat it as Apache-2.0 unless the file itself states otherwise.

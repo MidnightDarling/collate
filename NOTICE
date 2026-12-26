@@ -16,7 +16,7 @@ contributors.
 ================================================================================
 
 Unless otherwise stated in an individual file header, each file in this
-repository is licensed under one of the following two licenses. See the
+repository is licensed under one of the following licenses. See the
 LICENSE file for the Apache 2.0 legal text, and LICENSING.md for the
 CC BY 4.0 scope notes plus canonical legal-code links.
 
@@ -32,6 +32,10 @@ CC BY 4.0 scope notes plus canonical legal-code links.
     - docs/**
     - README.md, AGENTS.md, CONTRIBUTORS.md (when present)
     - assets/**/*.png and assets/**/*.jpg (authored artwork)
+
+  SIL Open Font License 1.1 — applies to:
+    - skills/board/assets/fonts/** (Zhuque Fangsong and Cormorant Garamond,
+      both subset; see skills/board/assets/fonts/OFL.txt)
 
 When in doubt, treat a file as Apache 2.0 if it is imported or executed by
 code, and CC BY 4.0 if it is read by humans as reference material. The
