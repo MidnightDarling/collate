@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import math
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -81,6 +82,17 @@ def whole(value: str | None) -> int | None:
         return None
 
 
+def number(value: str | None) -> int | float | None:
+    """尺子的两头不必是整数年：1899.5 也行。整数照样写成整数。"""
+    try:
+        n = float(value or "")
+    except ValueError:
+        return None
+    if not math.isfinite(n):
+        return None
+    return int(n) if n.is_integer() else n
+
+
 def span(first: int, last: int) -> int:
     """两个年份隔多少年。没有公元 0 年，跨过公元前后要少算一年。"""
     return last - first - (first < 0 < last)
@@ -103,7 +115,8 @@ def check_gap(page: Page) -> list[str]:
 
 
 def check_ruler(page: Page) -> list[str]:
-    since, until, step, ten = (whole(page.plot.get(f"data-{k}")) for k in ("since", "until", "step", "ten"))
+    since, until = (number(page.plot.get(f"data-{k}")) for k in ("since", "until"))
+    step, ten = (whole(page.plot.get(f"data-{k}")) for k in ("step", "ten"))
     if "data-long" in page.plot and None not in (since, until):
         return check_long(page, since, until)
     if None in (since, until, step, ten):
@@ -138,7 +151,7 @@ def check_ruler(page: Page) -> list[str]:
     return out
 
 
-def check_long(page: Page, since: int, until: int) -> list[str]:
+def check_long(page: Page, since: int | float, until: int | float) -> list[str]:
     """长历史的刻度自己会换，只看年份在不在尺子上、两样要紧的东西在不在。"""
     out = [] if since < until else [f"data-since（{since}）要早于 data-until（{until}）"]
     out += [] if page.zoom == 2 else ["长历史要有 .zoom，里面放缩小、放大两个按钮"]

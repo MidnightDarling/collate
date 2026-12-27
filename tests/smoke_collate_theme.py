@@ -99,6 +99,9 @@ def check_sample() -> None:
     line = (ROOT / "assets" / "line.js").read_text(encoding="utf-8")
     expect("http" not in line, "line.js must not fetch anything")
     expect("prefers-reduced-motion" in line, "line.js must honour reduced motion")
+    css = (ROOT / "assets" / "theme.css").read_text(encoding="utf-8")
+    hidden = re.findall(r"\.c-line\.is-metal ([^{]+)\{\s*visibility:\s*hidden", css)
+    expect(hidden and all("[data-metal]" in sel for sel in hidden), "with WebGL on, only the paths the canvas redraws may be hidden", str(hidden))
 
 
 def main() -> int:

@@ -68,6 +68,7 @@ body.collate { margin: 0; color: var(--ink); font: 400 var(--text)/1.55 var(--fo
 .c-line path { stroke: var(--line-rest); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .c-line path[data-maybe] { stroke-dasharray: 1 6; stroke-linecap: round; }
 .c-line canvas { position: absolute; left: -64px; top: -64px; width: calc(100% + 128px); height: calc(100% + 128px); pointer-events: none; }
-.c-line.is-metal svg { visibility: hidden; }
+/* 只藏换成金属的那几条路径；svg 里别的东西（普通线、圆点、字）照常显示 */
+.c-line.is-metal path[data-metal] { visibility: hidden; }
 
 @media (prefers-reduced-motion: reduce) { .collate * { transition: none !important; } }

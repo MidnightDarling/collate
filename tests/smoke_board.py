@@ -104,7 +104,9 @@ def check_rules(td: Path) -> None:
         return run("check.py", page)
 
     broken = {**{m: swap(FELLAH, *p) for m, p in BROKEN.items()}, **{m: swap(HOMER, *p) for m, p in BROKEN_LONG.items()}}
-    sound = {"a page across the era": era_page(), "self-closing tags": swap(FELLAH, ("</b><small>1914", "</b><br/><small>1914"))}
+    sound = {"a page across the era": era_page(), "self-closing tags": swap(FELLAH, ("</b><small>1914", "</b><br/><small>1914")),
+             "a ruler that starts between years": swap(FELLAH, ('data-since="1900"', 'data-since="1899.5"')),
+             "a long ruler that ends between years": swap(HOMER, ('data-since="-750"', 'data-since="-750.5"'))}
     with ThreadPoolExecutor(4) as pool:
         for message, r in zip(broken, pool.map(judge, broken.values())):
             expect(r.returncode == 1 and message in r.stdout, f"should report {message!r}", r.stdout + r.stderr)
