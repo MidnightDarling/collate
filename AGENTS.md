@@ -3,6 +3,8 @@
 > 面向任何运行此 pipeline 的 agent 运行时（Claude Code / Codex CLI / Cursor / Gemini CLI / Hermes agents）。描述完整的自动化工作流、每个 skill 的调用契约、agent 自主决策点、失败处理。人类只负责提供 PDF、接收最终产物与审计报告。
 >
 > **范围说明**：本文档覆盖 8 步 pipeline 层。仓库还包含 7 个阅读层 skill（`xray-paper` / `paper-summary` / `chunqiu` / `kaozheng` / `prometheus` / `real-thesis` / `constellatio`），它们独立于 pipeline，使用各自 `skills/<name>/SKILL.md` 作为调用契约，本文档不重复展开。
+>
+> 另有 2 个黑板 skill，同样独立于 pipeline，不读也不写 `<ws>.ocr/` 工作区：`board` 把一段历史做成一块哑光黑的网页板（谁接了谁、谁在说自己、断在哪里），产物是一张 HTML 加一份 Markdown 笔记；`collate-theme` 把这块板的样子（颜色、字体、液态金属线）装进任何页面，用 `skills/collate-theme/scripts/install.py`，字体和 `metal.js` 取自 `skills/board/assets/`。调用契约见各自的 `SKILL.md`。
 
 ---
 
