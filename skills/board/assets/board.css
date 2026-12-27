@@ -1,0 +1,89 @@
+/* 单独起名，不和电脑里装的 Switzer 混用 */
+@font-face { font-family: "Board Latin"; font-weight: 300; font-display: swap; src: url("https://cdn.fontshare.com/wf/EW5HJEX6O4L64XUWQA2XU7Q6BZ3B4JA4/ZWUP4SQYHHMMSS5LFHFFBX6DXL7C3DTU/H5EOHLIZH5K7IZK6SGYJI75L4KV6FUO7.woff2") format("woff2"); }
+@font-face { font-family: "Board Latin"; font-weight: 400; font-display: swap; src: url("https://cdn.fontshare.com/wf/BLNB4FAQFNK56DWWNF7PMGTCOTZHOEII/ST3WKSSDMBK2MIQQO3MAVYWLF4FTOLFV/6IN5WOLRCYP4G4MOCOHOMXNON6Q7MDAR.woff2") format("woff2"); }
+@font-face { font-family: "Board Latin"; font-weight: 500; font-display: swap; src: url("https://cdn.fontshare.com/wf/OYB4CXKJQXKTNSLJMTDQOIVUL2V5EL7S/WYO2P7DQVV5RNXGMCUO2HL4RJP4VFUAS/6XPIMU23OJVRY676OG5YVJMWEHWICATX.woff2") format("woff2"); }
+/* 规矩：一张哑光黑的板。中文用朱雀仿宋，出处里用兰亭黑；节点上的外文标题用 Cormorant Garamond；数字、年份、编号和出处里的英文用 Switzer。三档字号，灰只有三级。
+ * 全图只有一种特别的材质：那些线就是液态金属。平时细而暗，光到哪里才聚到哪里；断的地方没有线。 */
+/* 仿宋只管汉字和中文标点，排在 Switzer 前面，引号和破折号才跟着中文走 */
+@font-face { font-family: "Board Fang"; font-display: swap; src: url("fonts/board-fang.woff2") format("woff2"); unicode-range: U+2014, U+2018-201D, U+2026, U+3000-9FFF, U+F900-FAFF, U+FF00-FFEF, U+20000-323AF; }
+@font-face { font-family: "Board Title"; font-display: swap; font-weight: 300 700; src: url("fonts/cormorant-garamond.woff2") format("woff2"); }
+/* 出处里的引号、破折号跟着兰亭黑走 */
+@font-face { font-family: "Lan Marks"; src: local("Lantinghei SC"), local("FZLTXHK--GBK1-0"), local("PingFang SC"), local("PingFangSC-Regular"), local("Microsoft YaHei"); unicode-range: U+2014, U+2018-201D, U+2026; }
+:root {
+  --face: "Board Fang", "Board Latin", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --notes: "Lan Marks", "Board Latin", "Lantinghei SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --hi: #f5f5f5; --mid: #ffffffa3; --low: #ffffff8a;
+  --big: clamp(3.5rem, 2.2rem + 3.6vw, 7.5rem); --text: clamp(1.0625rem, .98rem + .32vw, 1.5rem); --small: clamp(.875rem, .74rem + .13vw, 1rem);
+  --pad: clamp(1.5rem, 4.3vw, 5.5rem);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { color-scheme: dark; background: #101011; }
+body { color: var(--hi); font: 400 var(--text)/1.55 var(--face); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: inherit; }
+h1, h2 { font: inherit; } ul { list-style: none; } a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+/* 少见的文字：页面里用 --rare 指定字体，用 data-plain 写好退路 */
+[data-plain]:not([lang^="zh"]) { font-family: var(--rare), serif; } .is-fetching [data-plain] { visibility: hidden; } [lang="grc"], [lang="el"] { font-family: Palatino, "Palatino Linotype", "Times New Roman", serif; } [lang="ar"] { font-family: system-ui, "Geeza Pro", "Segoe UI", sans-serif; }
+
+/* 黑板就是整个屏幕，没有框。特别大的屏幕上，内容收在中间 */
+.board {
+  position: relative; width: 100%; min-height: max(100svh, 620px); height: 100svh; overflow: hidden;
+  background: linear-gradient(180deg, #19191a, #101011 78%);
+  display: grid; grid-template-rows: auto auto 1fr auto; padding: max(var(--pad), (100svh - 1200px) / 2) max(var(--pad), (100vw - 1900px) / 2);
+}
+.board::before { content: ""; position: absolute; inset: 0; background: radial-gradient(420px circle at var(--lx, 50%) var(--ly, 40%), #ffffff0b, transparent 70%); pointer-events: none; }
+.board > * { position: relative; }
+
+.head { display: flex; justify-content: space-between; align-items: center; color: var(--mid); }
+.head h1 { font-size: 1.12em; }
+.tag { font-size: .95rem; line-height: 1; padding: .7rem .85rem; border-radius: 9px; box-shadow: inset 0 0 0 1px #ffffff1c; color: var(--mid); transition: color .2s, box-shadow .2s; } .tag:hover { color: var(--hi); box-shadow: inset 0 0 0 1px #ffffff40; }
+
+.read { padding-top: clamp(.3rem, 1vh, .8rem); min-height: calc(var(--big) + 5.4rem); }
+.sum { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: .55rem; color: var(--mid); }
+.sum b { font-weight: 300; font-size: var(--big); line-height: 1.12; letter-spacing: -.045em; color: var(--hi); margin-left: -.045em; }
+.sum .unit { font-size: 1.35em; font-weight: 300; margin-left: -.25rem; } .sum .side { font-size: 1.35em; font-weight: 300; } .sum .side::before { content: "·"; margin-right: .55rem; color: var(--low); }
+.tale { color: var(--mid); font-size: 1.05em; line-height: 1.5; letter-spacing: .015em; max-width: 52em; text-wrap: balance; }
+
+/* 图 */
+.plot { min-height: 0; } .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; pointer-events: none; }
+.base { stroke: #ffffff30; stroke-width: 1; } .lit { stroke: url(#sheen); stroke-width: 1.6; } .maybe { stroke-dasharray: 1 6; stroke-linecap: round; }
+.pip { fill: #111112; stroke: #ffffff66; stroke-width: 1.2; } .pip-lit { fill: none; stroke: url(#sheen); stroke-width: 2; } .hole { fill: #0c0c0d; }
+.plot g { transition: opacity .35s; } .is-reading g:not(.is-kin) { opacity: .28; }
+.dot { position: absolute; left: 0; top: 0; width: 0; height: 0; transition: opacity .35s; } .dot::before { content: ""; position: absolute; inset: -24px; border-radius: 50%; }
+.dot span { position: absolute; left: var(--x, 0); top: var(--y, 14px); display: grid; white-space: nowrap; text-shadow: 0 0 5px #141415, 0 0 5px #141415, 0 0 3px #141415, 0 0 2px #141415; } .dot[data-end] span { left: auto; right: var(--x, 0); justify-items: end; }
+.dot b { font-weight: 400; line-height: 1.35; } .dot small { font-size: var(--small); line-height: 1.5; color: var(--low); }
+.is-reading .dot:not(.is-kin) { opacity: .34; } .dot:focus { outline: none; } .dot:focus-visible::before { inset: -13px; box-shadow: 0 0 0 1.5px var(--hi); }
+
+/* 外文标题用衬线体，字面小，要放大；编号加 class="code"，留给 Switzer */
+.plot b:not(.code, [lang="ar"], [lang="grc"], [lang="el"], [data-plain], [lang^="zh"]) { font-family: "Board Title", var(--face); font-weight: 500; font-size: 1.32em; line-height: 1.05; }
+/* 仿宋显小，小字放大一点 */
+.plot small i:not([lang]) { font-size: 1.06em; letter-spacing: .02em; }
+/* 线就是金属，由画布来画；显卡用不了时，才用 svg 里的细线。能抓的只有断口那一段 */
+.is-metal :is(.base, .lit) { display: none; }
+.plot canvas { position: absolute; left: -64px; top: -64px; width: calc(100% + 128px); height: calc(100% + 128px); pointer-events: none; }
+.tank { position: absolute; left: 0; top: 0; touch-action: none; cursor: grab; } .tank:active { cursor: grabbing; }
+.tank input { position: absolute; inset: 0; width: 100%; opacity: 0; pointer-events: none; } .tank:has(input:focus-visible)::after { content: ""; position: absolute; left: 14px; top: 12px; width: 32px; height: 32px; border-radius: 50%; transform: translate(var(--tip, 0), var(--dip, 0)); box-shadow: 0 0 0 1.5px var(--hi); }
+.ends { position: absolute; left: 0; top: 0; display: flex; justify-content: space-between; column-gap: 1rem; align-items: end; pointer-events: none; }
+.ends button { pointer-events: auto; display: grid; } .ends button:last-child { justify-items: end; text-align: right; } .ends b { font-weight: 400; line-height: 1.4; } .ends small { font-size: var(--small); color: var(--low); line-height: 1.5; }
+.ends button:focus-visible, .tag:focus-visible, dialog :focus-visible { outline: 1.5px solid var(--hi); outline-offset: 5px; border-radius: 6px; }
+.row { position: absolute; left: 0; font-size: .95rem; line-height: 1.5; color: var(--low); }
+
+.years { height: 2.6rem; font-size: var(--small); color: var(--low); font-variant-numeric: tabular-nums; } .years i { position: absolute; top: 0; width: 1px; height: 6px; background: #ffffff2e; } .years i.ten { height: 11px; background: #ffffff57; } .years span { position: absolute; top: 1.15rem; transform: translateX(-50%); }
+
+dialog { font-family: var(--notes); font-weight: 300; margin: auto; width: min(40rem, 92vw); max-height: 84vh; border: 0; border-radius: 32px; padding: 2.4rem; background: linear-gradient(180deg, #232324, #1a1a1b); color: var(--mid); font-size: 1rem; line-height: 1.7; box-shadow: 0 40px 90px #0006; }
+dialog::backdrop { background: #0a0a0bb8; } dialog h2 { color: var(--hi); font-size: var(--text); margin-bottom: 1.1rem; } dialog ul { display: grid; gap: .8rem; margin-bottom: 1.4rem; } dialog a:hover { color: var(--hi); } dialog form { margin-top: 1rem; } dialog form button { color: var(--hi); text-decoration: underline; text-underline-offset: .3em; }
+
+@media (max-width: 700px) {
+  .read { min-height: calc(var(--big) + 9.2rem); } .sum .unit, .sum .side { font-size: 1.15em; } .dot small i, .ends small i { display: none; } .dot b, .ends b { font-size: 1rem; } .plot b:not(.code, [lang="ar"], [lang="grc"], [lang="el"], [data-plain], [lang^="zh"]) { font-size: 1.2rem; } .dot span { left: var(--sx, var(--x, 0)); top: var(--sy, var(--y, 14px)); } .dot[data-end] span { left: auto; right: var(--sx, var(--x, 0)); }
+}
+@media (min-width: 701px) and (max-height: 820px) { :root { --pad: 2.5rem; --big: 4.25rem; } .board { min-height: max(100svh, 560px); } .read { min-height: calc(var(--big) + 4.8rem); } }
+i { font-style: normal; }
+/* 长历史：图铺到屏幕两边，能滑，能放大缩小 */
+.board.is-long { overflow: clip; } .is-long { --edge: max(var(--pad), (100vw - 1900px) / 2); }
+.is-long .plot, .is-long .years { margin-inline: calc(var(--edge) * -1); touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; } .is-long .plot.is-held, .is-long .plot.is-held * { cursor: grabbing; }
+.is-long .dot span, .is-long .ends button { position: absolute; left: 0; top: 0; right: auto; justify-items: start; text-align: left; width: max-content; white-space: nowrap; transition: opacity .3s; } .is-long .dot span { transition: opacity .3s, transform .25s; } .is-long :is(.dot span, .ends button).is-left { justify-items: end; text-align: right; }
+/* 坐不下整条时只留年份和人名，手机上也留人名 */
+.is-long :is(.dot span, .ends button).is-short b { display: none; } .is-long :is(.dot, .ends) .is-short small { color: var(--mid); } .is-long :is(.dot, .ends) .is-short small i { display: inline; }
+.is-long .ends { display: block; } .is-long :is(.dot span, .ends button, .row).is-away { opacity: 0; pointer-events: none; } .is-long .row { transition: opacity .3s; pointer-events: none; }
+.bar { display: flex; align-items: center; gap: .6rem; } .zoom { display: flex; gap: .6rem; } .zoom .tag { width: 2.4rem; padding-inline: 0; text-align: center; font-family: "Board Latin", system-ui, sans-serif; } .tag:disabled { opacity: .35; cursor: default; }
+html:not(.is-on) .board { height: auto; display: block; overflow: visible; } html:not(.is-on) :is(.tank, .plot canvas, .years, .row, .zoom) { display: none; } html:not(.is-on) :is(.dot, .ends, .dot span) { position: static; width: auto; height: auto; display: block; } html:not(.is-on) .plot small { margin-left: .6rem; } html:not(.is-on) .plot button { display: block; margin-top: 1.2rem; text-align: left; } html:not(.is-on) .plot [data-tale]::after { content: attr(data-tale); display: block; color: var(--mid); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

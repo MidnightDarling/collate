@@ -1,0 +1,74 @@
+/* 水银暗黑：一张哑光黑的板铺满整个屏幕，只有线是液态金属。
+ * 取自 skills/board/assets/board.css，任何页面都能用。字体文件由 scripts/install.py 复制到 fonts/。
+ * 规矩：灰只有三级；特别的材质只有一种（线）；不加卡片、分栏、图标、发光的背景。 */
+@font-face { font-family: "Board Latin"; font-weight: 300; font-display: swap; src: url("https://cdn.fontshare.com/wf/EW5HJEX6O4L64XUWQA2XU7Q6BZ3B4JA4/ZWUP4SQYHHMMSS5LFHFFBX6DXL7C3DTU/H5EOHLIZH5K7IZK6SGYJI75L4KV6FUO7.woff2") format("woff2"); }
+@font-face { font-family: "Board Latin"; font-weight: 400; font-display: swap; src: url("https://cdn.fontshare.com/wf/BLNB4FAQFNK56DWWNF7PMGTCOTZHOEII/ST3WKSSDMBK2MIQQO3MAVYWLF4FTOLFV/6IN5WOLRCYP4G4MOCOHOMXNON6Q7MDAR.woff2") format("woff2"); }
+@font-face { font-family: "Board Latin"; font-weight: 500; font-display: swap; src: url("https://cdn.fontshare.com/wf/OYB4CXKJQXKTNSLJMTDQOIVUL2V5EL7S/WYO2P7DQVV5RNXGMCUO2HL4RJP4VFUAS/6XPIMU23OJVRY676OG5YVJMWEHWICATX.woff2") format("woff2"); }
+@font-face { font-family: "Board Fang"; font-display: swap; src: url("fonts/board-fang.woff2") format("woff2"); unicode-range: U+2014, U+2018-201D, U+2026, U+3000-9FFF, U+F900-FAFF, U+FF00-FFEF, U+20000-323AF; }
+@font-face { font-family: "Board Title"; font-display: swap; font-weight: 300 700; src: url("fonts/cormorant-garamond.woff2") format("woff2"); }
+@font-face { font-family: "Lan Marks"; src: local("Lantinghei SC"), local("FZLTXHK--GBK1-0"), local("PingFang SC"), local("PingFangSC-Regular"), local("Microsoft YaHei"); unicode-range: U+2014, U+2018-201D, U+2026; }
+
+:root {
+  color-scheme: dark;
+  /* 板 */
+  --board: #101011; --board-top: #19191a; --hole: #0c0c0d; --pip: #111112;
+  /* 灰只有三级 */
+  --ink: #f5f5f5; --ink-mid: #ffffffa3; --ink-low: #ffffff8a;
+  /* 细线与刻度 */
+  --line-rest: #ffffff30; --hairline: #ffffff1c; --hairline-strong: #ffffff40; --pip-ring: #ffffff66; --tick: #ffffff2e; --tick-ten: #ffffff57;
+  --lamp: #ffffff0b; --halo: #141415;
+  /* 浮在板上的弹层 */
+  --dialog-top: #232324; --dialog-bottom: #1a1a1b; --backdrop: #0a0a0bb8;
+  /* 液态金属的光：只用在线上 */
+  --metal-core: #ffffff; --metal-white: #f4f1ff; --metal-violet: #b9c4ff; --metal-peach: #ffc9b0; --metal-teal: #a9e6d4;
+  /* 字 */
+  --font-fang: "Board Fang", "Board Latin", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-title: "Board Title", var(--font-fang);
+  --font-latin: "Board Latin", system-ui, sans-serif;
+  --font-notes: "Lan Marks", "Board Latin", "Lantinghei SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --big: clamp(3.5rem, 2.2rem + 3.6vw, 7.5rem); --text: clamp(1.0625rem, .98rem + .32vw, 1.5rem); --small: clamp(.875rem, .74rem + .13vw, 1rem);
+  /* 间距、圆角、阴影 */
+  --pad: clamp(1.5rem, 4.3vw, 5.5rem); --radius-tag: 9px; --radius-dialog: 32px; --radius-focus: 6px;
+  --shadow-hairline: inset 0 0 0 1px var(--hairline); --shadow-hairline-strong: inset 0 0 0 1px var(--hairline-strong); --shadow-dialog: 0 40px 90px #0006;
+  --dim-line: .28; --dim-node: .34;
+}
+
+html { background: var(--board); }
+body.collate { margin: 0; color: var(--ink); font: 400 var(--text)/1.55 var(--font-fang); -webkit-font-smoothing: antialiased; }
+.collate i { font-style: normal; }
+
+/* 板：铺满整个屏幕，没有框；特别大的屏幕上，内容收在中间 */
+.c-board { position: relative; min-height: 100svh; box-sizing: border-box; padding: max(var(--pad), (100svh - 1200px) / 2) max(var(--pad), (100vw - 1900px) / 2); background: linear-gradient(180deg, var(--board-top), var(--board) 78%); }
+.c-board::before { content: ""; position: absolute; inset: 0; background: radial-gradient(420px circle at var(--lx, 50%) var(--ly, 40%), var(--lamp), transparent 70%); pointer-events: none; }
+.c-board > :not(dialog) { position: relative; }
+
+/* 字：三档字号，三级灰 */
+.c-big { font: 300 var(--big)/1.12 var(--font-latin); letter-spacing: -.045em; color: var(--ink); margin: 0; }
+.c-head { font: inherit; font-size: 1.12em; color: var(--ink-mid); margin: 0; }
+.c-tale { color: var(--ink-mid); font-size: 1.05em; line-height: 1.5; letter-spacing: .015em; max-width: 52em; text-wrap: balance; }
+.c-low { color: var(--ink-low); font-size: var(--small); line-height: 1.5; }
+.c-latin { font-family: var(--font-title); font-weight: 500; font-size: 1.32em; line-height: 1.05; }
+.c-num { font-family: var(--font-latin); font-variant-numeric: tabular-nums; }
+
+/* 按钮：只写具体动作，不加图标和底色 */
+.c-tag { font: inherit; font-size: .95rem; line-height: 1; padding: .7rem .85rem; border: 0; background: none; color: var(--ink-mid); cursor: pointer; border-radius: var(--radius-tag); box-shadow: var(--shadow-hairline); transition: color .2s, box-shadow .2s; }
+.c-tag:hover { color: var(--ink); box-shadow: var(--shadow-hairline-strong); }
+.c-tag:disabled { opacity: .35; cursor: default; }
+.collate a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.collate :is(.c-tag, a, button):focus-visible { outline: 1.5px solid var(--ink); outline-offset: 5px; border-radius: var(--radius-focus); }
+
+/* 出处弹层：板上唯一的大圆角和唯一的投影 */
+.c-sheet { font-family: var(--font-notes); font-weight: 300; width: min(40rem, 92vw); max-height: 84vh; border: 0; border-radius: var(--radius-dialog); padding: 2.4rem; box-sizing: border-box; background: linear-gradient(180deg, var(--dialog-top), var(--dialog-bottom)); color: var(--ink-mid); font-size: 1rem; line-height: 1.7; box-shadow: var(--shadow-dialog); }
+.c-sheet::backdrop { background: var(--backdrop); }
+.c-sheet h2 { font: inherit; font-size: var(--text); color: var(--ink); margin: 0 0 1.1rem; }
+
+/* 液态金属线：svg 里写 data-metal 的路径由 line.js 画成金属；显卡用不了时，留下这条细线 */
+.c-line { position: relative; }
+.c-line svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; }
+.c-line path { stroke: var(--line-rest); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.c-line path[data-maybe] { stroke-dasharray: 1 6; stroke-linecap: round; }
+.c-line canvas { position: absolute; left: -64px; top: -64px; width: calc(100% + 128px); height: calc(100% + 128px); pointer-events: none; }
+/* 只藏换成金属的那几条路径；svg 里别的东西（普通线、圆点、字）照常显示 */
+.c-line.is-metal path[data-metal] { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) { .collate * { transition: none !important; } }

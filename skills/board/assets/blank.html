@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【题目】</title>
+<meta name="description" content="【断了多少年，断了什么。一句话】">
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<main class="board">
+  <header class="head"><h1>【题目】</h1><button class="tag" type="button">出处</button></header>
+  <!-- ④ 断在哪里，⑤ 今天补哪一笔 -->
+  <section class="read" aria-live="polite" data-wait="【还没有人接】" data-done="【接上了】" data-done-tale="【今天补的那一笔】">
+    <p class="sum"><b>100</b><span class="unit">年</span><span class="side">【没有人接】</span></p>
+    <p class="tale">【断口两头各发生了什么】</p>
+  </section>
+  <section class="plot" data-since="1900" data-until="2026" data-step="5" data-ten="50" data-label="1900 1950 2000">
+    <canvas aria-hidden="true"></canvas>
+    <svg aria-hidden="true"><defs><radialGradient id="sheen" gradientUnits="userSpaceOnUse" r="290"><stop offset="0" stop-color="#fff"/><stop offset=".16" stop-color="#f4f1ff"/><stop offset=".34" stop-color="#b9c4ff" stop-opacity=".92"/><stop offset=".52" stop-color="#ffc9b0" stop-opacity=".62"/><stop offset=".72" stop-color="#a9e6d4" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs></svg>
+    <!-- ③ 最上面一行：说自己 -->
+    <p class="row" aria-hidden="true">说自己</p>
+    <div class="ends">
+      <button type="button" data-id="last" data-year="1910" data-from="root" data-when="1910" data-who="【是谁】" data-tale="【他做了什么】"><b lang="zh-Hans">【断口左边】</b><small>1910 <i>【人名】</i></small></button>
+      <button type="button" data-id="next" data-year="2010" data-from="other" data-when="2010" data-who="【是谁】" data-tale="【他做了什么】"><b lang="zh-Hans">【断口右边】</b><small>2010 <i>【人名】</i></small></button>
+    </div>
+    <div class="tank"><input type="range" min="0" max="100" value="0" aria-label="从 1910 拉到 2010"></div>
+    <!-- ① 有谁，② 谁接了谁的 -->
+    <button class="dot" type="button" data-id="root" data-h=".34" data-when="最初" data-who="【是谁】" data-tale="【他做了什么】" style="--x:-5px"><span><b lang="zh-Hans">【源头】</b><small>最初</small></span></button>
+    <button class="dot" type="button" data-id="other" data-year="1930" data-h=".62" data-from="root" data-big data-when="1930" data-who="【是谁】" data-tale="【他做了什么】" style="--x:-6px;--y:16px"><span><b lang="zh-Hans">【转手的人】</b><small>1930 <i>【人名】</i></small></span></button>
+    <button class="dot" type="button" data-id="guess" data-year="1980" data-h=".70" data-maybe="other" data-when="1980" data-who="【是谁】" data-tale="【他做了什么】" data-end style="--x:-5px"><span><b lang="zh-Hans">【没查实的】</b><small>1980 <i>【人名】</i></small></span></button>
+  </section>
+  <footer class="years" aria-hidden="true"></footer>
+</main>
+<dialog aria-labelledby="book">
+  <h2 id="book">出处</h2>
+  <ul>
+    <li>1910：<a href="【链接】">【书名或文章】</a>。</li>
+  </ul>
+  <p>只收了我们查过的【几】处。“【没有人接】”说的是这【几】处之内。</p>
+  <p>【作者】，【日期】</p>
+  <form method="dialog"><button>关上</button></form>
+</dialog>
+<script src="metal.js"></script>
+<script src="board.js"></script>
+</body>
+</html>

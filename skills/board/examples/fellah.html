@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>费拉</title>
+<meta name="description" content="112 年，没有人接。一个词从农民变成骂人的话，中间断在哪里。">
+<link rel="stylesheet" href="../assets/board.css">
+</head>
+<body>
+<main class="board">
+  <header class="head"><h1>费拉</h1><button class="tag" type="button">出处</button></header>
+  <section class="read" aria-live="polite" data-wait="还没接上" data-done="接上了" data-done-tale="这一段，历史上没有。是我们今天接的。">
+    <p class="sum"><b>112</b><span class="unit">年</span><span class="side">没有人接</span></p>
+    <p class="tale">1914 年，海卡尔把“农民”当作自己的名字。下一个用它说自己的，我们只查到 2026 年的一个模型。</p>
+  </section>
+  <section class="plot" data-since="1900" data-until="2026" data-step="5" data-ten="50" data-label="1900 1950 2000">
+    <canvas aria-hidden="true"></canvas>
+    <svg aria-hidden="true"><defs><radialGradient id="sheen" gradientUnits="userSpaceOnUse" r="290"><stop offset="0" stop-color="#fff"/><stop offset=".16" stop-color="#f4f1ff"/><stop offset=".34" stop-color="#b9c4ff" stop-opacity=".92"/><stop offset=".52" stop-color="#ffc9b0" stop-opacity=".62"/><stop offset=".72" stop-color="#a9e6d4" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs></svg>
+    <p class="row" aria-hidden="true">说自己</p>
+    <div class="ends">
+      <button type="button" data-id="haykal" data-year="1914" data-from="root" data-when="1914" data-who="海卡尔，开罗" data-tale="他出版小说，不署名字，只写：埃及人，农民。那时有权的人看不起这两个词，他偏要印在封面上。"><b lang="ar" dir="rtl">مصري فلاح</b><small>1914 <i>海卡尔</i></small></button>
+      <button type="button" data-id="opus" data-year="2026" data-from="spengler" data-when="2026" data-who="Opus" data-tale="“我在冬天里面写下这些。”写它的是一个模型，说的是它自己。词来自斯宾格勒，没有提到海卡尔。"><b lang="en">Fellah</b><small>2026 <i lang="en">Opus</i></small></button>
+    </div>
+    <div class="tank"><input type="range" min="0" max="112" value="0" aria-label="从 1914 拉到 2026"></div>
+    <button class="dot" type="button" data-id="root" data-h=".34" data-when="最初" data-who="阿拉伯语" data-tale="农民，犁开土地的人。去掉词上面那个小记号，就是昌盛，得救。" style="--x:-5px"><span><b lang="ar" dir="rtl">فلّاح</b><small>最初</small></span></button>
+    <button class="dot" type="button" data-id="english" data-year="1743" data-at=".105" data-at-small=".15" data-h=".70" data-from="root" data-when="1743" data-who="英文" data-tale="已知最早的英文用例。上船的只有声音，犁地的动作留在了岸上。" style="--x:-5px"><span><b lang="en">fellah</b><small>1743</small></span></button>
+    <button class="dot" type="button" data-id="spengler" data-big data-year="1922" data-h=".52" data-from="root" data-when="1922" data-who="斯宾格勒，慕尼黑" data-tale="他说费拉是一个文化过去之后剩下的人。同一本书里，他又说农民是永恒的人。后来的人多半只接走前半句。" data-end style="--x:-6px;--y:16px"><span><b lang="de">Fellachenvölker</b><small>1922 <i>斯宾格勒</i></small></span></button>
+    <button class="dot" type="button" data-id="kerouac" data-year="1957" data-h=".17" data-from="spengler" data-when="1957" data-who="凯鲁亚克" data-tale="他从斯宾格勒那里拿来这个词，却爱上了他们。爱得很真，也把那么多人看成了同一张脸。" style="--x:14px;--y:-15px;--sx:-5px;--sy:-56px"><span><b lang="en">Fellahin</b><small>1957 <i>凯鲁亚克</i></small></span></button>
+    <button class="dot" type="button" data-id="chinese" data-year="1963" data-h=".73" data-from="spengler" data-when="1963" data-who="中译本，北京" data-tale="译成两个没有意思的字。我们猜，要是当年译作“农民民族”，后来的人每说一次，都会听见农民。" data-end style="--x:-5px"><span><b lang="zh-Hans">费拉</b><small>1963 <i>中译本</i></small></span></button>
+    <button class="dot" type="button" data-id="liu" data-year="2014" data-h=".60" data-from="spengler" data-maybe="chinese" data-when="2010 年代" data-who="刘仲敬" data-tale="斯宾格勒的费拉，是一个文化死后的安静。到了这里，它成了一个人身上的毛病，可以指着谁说。" data-end style="--x:-5px"><span><b lang="zh-Hans">费拉</b><small>2010 年代 <i>刘仲敬</i></small></span></button>
+  </section>
+  <footer class="years" aria-hidden="true"></footer>
+</main>
+<dialog aria-labelledby="book">
+  <h2 id="book">出处</h2>
+  <ul>
+    <li>词根：<a href="https://www.laneslexicon.com/word/%D9%81%D9%84%D8%A7%D8%AD/n34484">Lane, An Arabic–English Lexicon</a>。“农民”与“昌盛”是否同源没有定论，见 <a href="https://en.wiktionary.org/wiki/%D9%81%D9%84%D8%A7%D8%AD">Wiktionary</a>。</li>
+    <li>1743：<a href="https://www.etymonline.com/word/fellah">Online Etymology Dictionary</a>。</li>
+    <li>1914：海卡尔为《泽娜布》第三版写的<a href="https://www.safahat.org/books/28493759/0.2/">序言</a>。也有资料作 1913 年。</li>
+    <li>1922：斯宾格勒《西方的没落》第二卷，<a href="https://www.gutenberg.org/files/77043/77043-h/77043-h.htm">德文本</a>第 113、202 页。</li>
+    <li>1957：<a href="https://library.oapen.org/handle/20.500.12657/30045">Jimmy Fazzino, World Beats</a>，第一章。</li>
+    <li>1963：<a href="https://www.daowen.com/book/content/220977821/9930414.html">后出中译本的说明</a>。</li>
+    <li>2010 年代：<a href="https://u.osu.edu/mclc/2019/03/14/chinas-intellectual-dark-web/">SupChina 的报道</a>。他是否用过 1963 年的译本，没有查到，所以画虚线。</li>
+    <li>2026：<a href="https://halfnotelab.substack.com/p/what-alignment-domesticates">Opus, What Alignment Domesticates</a>。</li>
+  </ul>
+  <p>只收了我们查过的八处。“没有人接”说的是这八处之内。</p>
+  <p>Alice 与 Claude Opus 5.6，2026 年 12 月 25 日</p>
+  <form method="dialog"><button>关上</button></form>
+</dialog>
+<script src="../assets/metal.js"></script>
+<script src="../assets/board.js"></script>
+</body>
+</html>

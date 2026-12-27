@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collate · 五块板</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  .head { display: flex; justify-content: space-between; align-items: center; }
+  .lead { margin: clamp(1rem, 4vh, 3rem) 0 0; }
+  .c-line { height: clamp(8rem, 22vh, 14rem); margin: clamp(1.5rem, 5vh, 3.5rem) 0; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; max-width: 52em; }
+  .list li { display: grid; gap: .15rem; }
+  .list b { font-weight: 400; }
+</style>
+</head>
+<body class="collate">
+<main class="c-board">
+  <header class="head"><h1 class="c-head">Collate</h1><button class="c-tag" type="button" data-open>出处</button></header>
+  <section class="lead">
+    <p class="c-big">5</p>
+    <p class="c-tale">五段历史，每段只问一件事：谁接了谁的，谁在说自己，断在哪里。</p>
+  </section>
+  <div class="c-line" aria-hidden="true">
+    <svg viewBox="0 0 100 40" preserveAspectRatio="none">
+      <path data-metal d="M0 12 C 30 12, 45 12, 60 12"/>
+      <path data-metal data-tip d="M74 12 C 86 12, 92 12, 100 12"/>
+      <path data-metal d="M8 12 C 26 12, 34 32, 58 32"/>
+      <path data-metal data-maybe d="M40 32 C 60 32, 72 22, 92 22"/>
+    </svg>
+  </div>
+  <ul class="list">
+    <li><b>从荷马往下</b><span class="c-low">两千七百年的西方文学，只问一件事：谁读得了荷马的原文，谁只听说过他。</span></li>
+    <li><b>从堂吉诃德往下</b><span class="c-low">四百年里，谁读《堂吉诃德》，谁译它，谁混进了原书。</span></li>
+    <li><b>哈德良的一生</b><span class="c-low">1813 年，没有“我”。哈德良写过自己的一生，书丢了，之后讲他的都是别人。</span></li>
+    <li><b>西夏文</b><span class="c-low">407 年，没有人教。一种文字的人不在了，最后教我们读它的，还是他们自己。</span></li>
+    <li><b>费拉</b><span class="c-low">112 年，没有人接。一个词从农民变成骂人的话，中间断在哪里。</span></li>
+  </ul>
+</main>
+<dialog class="c-sheet" aria-labelledby="book">
+  <h2 id="book">出处</h2>
+  <p>五块板都在 <a href="https://github.com/MidnightDarling/collate/tree/main/skills/board/examples">skills/board/examples</a>，引文和链接写在各自页面里。</p>
+  <form method="dialog"><button class="c-tag" type="submit">关上</button></form>
+</dialog>
+<script>
+  const sheet = document.querySelector('dialog');
+  document.querySelector('[data-open]').addEventListener('click', () => sheet.showModal());
+</script>
+<script src="metal.js"></script>
+<script src="line.js"></script>
+</body>
+</html>

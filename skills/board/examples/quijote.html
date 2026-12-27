@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从堂吉诃德往下</title>
+<meta name="description" content="四百年里，谁读《堂吉诃德》，谁译它，谁混进了原书。">
+<link rel="stylesheet" href="../assets/board.css">
+</head>
+<body>
+<main class="board">
+  <header class="head"><h1>从堂吉诃德往下</h1><div class="bar"><div class="zoom"><button class="tag" type="button" aria-label="缩小">−</button><button class="tag" type="button" aria-label="放大">+</button></div><button class="tag" type="button">出处</button></div></header>
+  <section class="read" aria-live="polite" data-wait="还没有人混进去" data-done="有人混进去了" data-done-tale="接上这一段的是陀思妥耶夫斯基。书里原来是二十万大军，软得像杏仁糖；他写成十万，软得像蛞蝓。">
+    <p class="sum"><b>262</b><span class="unit">年</span><span class="side">没有人混得进一句</span></p>
+    <p class="tale">1615 年，塞万提斯的笔说，堂吉诃德只为我而生。下一个写出一段、被当成原书的，我们查到 1877 年。</p>
+  </section>
+  <section class="plot" data-long data-since="1560" data-until="2026" data-open-small="1572 1892">
+    <canvas aria-hidden="true"></canvas>
+    <svg aria-hidden="true"><defs><radialGradient id="sheen" gradientUnits="userSpaceOnUse" r="290"><stop offset="0" stop-color="#fff"/><stop offset=".16" stop-color="#f4f1ff"/><stop offset=".34" stop-color="#b9c4ff" stop-opacity=".92"/><stop offset=".52" stop-color="#ffc9b0" stop-opacity=".62"/><stop offset=".72" stop-color="#a9e6d4" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs></svg>
+    <p class="row" aria-hidden="true">混进了原书</p>
+    <p class="row under" aria-hidden="true">读它，译它，或另写一本</p>
+    <div class="ends">
+      <button type="button" data-id="second" data-year="1615" data-from="first avellaneda" data-when="1615" data-who="塞万提斯，下册" data-tale="他让堂吉诃德死在床上，又让笔说：“只为我一个人而生。”谁都不许把他从坟里拉出来。"><b lang="es">Para mí sola</b><small>1615 <i>塞万提斯</i></small></button>
+      <button type="button" data-id="dostoevsky" data-year="1877" data-from="viardot dickens turgenev" data-when="1877" data-who="陀思妥耶夫斯基，《作家日记》" data-tale="堂吉诃德对桑丘说，十万大军杀得完，因为他们的身体软得像蛞蝓。1953 年才有人指出，书里没有。"><b lang="ru">Ложь ложью</b><small>1877 <i>陀思妥耶夫斯基</i></small></button>
+    </div>
+    <div class="tank"><input type="range" min="0" max="262" value="0" aria-label="从 1615 拉到 1877"></div>
+    <button class="dot" type="button" data-id="first" data-year="1605" data-top data-when="1605" data-who="塞万提斯，上册" data-tale="他在序里说，自己只是堂吉诃德的后爹。书里还说，故事是一个摩尔人史学家写的。" data-big><span><b lang="es">El ingenioso hidalgo</b><small>1605 <i>塞万提斯</i></small></span></button>
+    <button class="dot" type="button" data-id="cardenio" data-year="1613" data-h=".58" data-maybe="first" data-when="1613" data-who="据说是莎士比亚和弗莱彻" data-tale="国王剧团在宫里演过一出《卡迪纽》，这是《堂吉诃德》里一个疯子的名字。剧本没有留下来。"><span><b lang="en">Cardenio</b><small>1613 <i>莎士比亚？</i></small></span></button>
+    <button class="dot" type="button" data-id="avellaneda" data-year="1614" data-h=".25" data-from="first" data-when="1614" data-who="阿维利亚内达，假下册" data-tale="他抢先出了一本假下册。塞万提斯让假书里的人走进真书，当着村长作证：我认识的不是这一位。"><span><b lang="es">Segundo tomo</b><small>1614 <i>阿维利亚内达</i></small></span></button>
+    <button class="dot" type="button" data-id="filleau" data-year="1678" data-h=".76" data-from="second" data-when="1678" data-who="菲约·德·圣马丁，法译" data-tale="他把译本的结局改了：堂吉诃德病好，没有死，后来他自己接着写续集。只读法文的人未必知道。"><span><b lang="fr">Don Quichotte</b><small>1678 <i>菲约</i></small></span></button>
+    <button class="dot" type="button" data-id="fielding" data-year="1742" data-h=".73" data-from="second" data-when="1742" data-who="菲尔丁" data-tale="第一版的书名页上印着“仿塞万提斯的笔法”。塞万提斯的名字在上面，他自己的不在。"><span><b lang="en">Joseph Andrews</b><small>1742 <i>菲尔丁</i></small></span></button>
+    <button class="dot" type="button" data-id="lennox" data-year="1752" data-h=".14" data-from="second" data-when="1752" data-who="夏洛特·伦诺克斯" data-tale="读小说入了迷的，换成一个年轻姑娘。菲尔丁写书评说，这比一个老先生读疯了更可信。"><span><b lang="en">The Female Quixote</b><small>1752 <i>伦诺克斯</i></small></span></button>
+    <button class="dot" type="button" data-id="goethe" data-year="1808" data-h=".26" data-when="1808" data-who="歌德，一首小诗" data-tale="狗在后面叫得再响，也只说明我们骑在马上。诗里没有堂吉诃德，也没有桑丘。"><span><b lang="de">Kläffer</b><small>1808 <i>歌德</i></small></span></button>
+    <button class="dot" type="button" data-id="viardot" data-year="1836" data-h=".17" data-from="second" data-when="1836" data-who="维亚尔多，法译" data-tale="陀思妥耶夫斯基的藏书里有这个译本。一百多年后，杨绛动笔之前也拿它来对比。"><span><b lang="fr">L’ingénieux hidalgo</b><small>1836 <i>维亚尔多</i></small></span></button>
+    <button class="dot" type="button" data-id="dickens" data-year="1837" data-h=".55" data-from="fielding" data-when="1837" data-who="狄更斯" data-tale="他小时候读过这本书。朋友福斯特说，山姆和匹克威克，就是伦敦人的桑丘和堂吉诃德。"><span><b lang="en">Pickwick</b><small>1837 <i>狄更斯</i></small></span></button>
+    <button class="dot" type="button" data-id="heine" data-year="1837" data-h=".71" data-from="second" data-when="1837" data-who="海涅，德译本的序" data-tale="他小时候在公园里把这本书念出声来，念到高贵的骑士好心反而挨打，痛哭起来。"><span><b lang="de">Einleitung</b><small>1837 <i>海涅</i></small></span></button>
+    <button class="dot" type="button" data-id="castro" data-year="1848" data-h=".76" data-when="1848" data-who="卡斯特罗，伪作" data-tale="他拿出一本小册子，说是塞万提斯替自己辩护的。当年就有人不信，1895 年却还在印。"><span><b lang="es">El Buscapié</b><small>1848 <i>卡斯特罗</i></small></span></button>
+    <button class="dot" type="button" data-id="flaubert" data-year="1852" data-h=".59" data-from="second" data-when="1852" data-who="福楼拜，一封信" data-tale="他说自己的根全在这本书里，还不识字就已经背得出来。写信的时候，他正在写包法利夫人。"><span><b lang="fr">par cœur</b><small>1852 <i>福楼拜</i></small></span></button>
+    <button class="dot" type="button" data-id="iglesia" data-year="1857" data-h=".67" data-from="second" data-when="1857" data-who="西班牙的一份报纸" data-tale="原书只说“碰到教堂了”，报上引成“撞上教会了”。一个词混了进去，意思全变了。"><span><b lang="es">la Iglesia</b><small>1857 <i>一份报纸</i></small></span></button>
+    <button class="dot" type="button" data-id="turgenev" data-year="1860" data-h=".5" data-from="second" data-when="1860" data-who="屠格涅夫，一次演讲" data-tale="他说，人差不多都能归进两类：哈姆雷特，或者堂吉诃德。他一辈子想译这本书，没有译成。"><span><b lang="ru">Гамлет и Дон-Кихот</b><small>1860 <i>屠格涅夫</i></small></span></button>
+    <button class="dot" type="button" data-id="twain" data-year="1884" data-h=".72" data-from="second" data-when="1884" data-who="马克·吐温" data-tale="汤姆说，大象和商队都在，是魔法师把他们变成了主日学校，读过《堂吉诃德》就懂。哈克不信。"><span><b lang="en">Huckleberry Finn</b><small>1884 <i>马克·吐温</i></small></span></button>
+    <button class="dot" type="button" data-id="unamuno" data-year="1905" data-h=".29" data-from="second" data-when="1905" data-who="乌纳穆诺" data-tale="塞万提斯的笔说，堂吉诃德只为我而生。他接过来说：塞万提斯生来讲他，我生来替他作注。"><span><b lang="es">nací yo</b><small>1905 <i>乌纳穆诺</i></small></span></button>
+    <button class="dot" type="button" data-id="mayifu" data-year="1913" data-h=".68" data-from="first" data-when="1913" data-who="马一浮" data-tale="最早印出来的中译，只有开头两章，第二章还没译完。他 1905 年就译了，登出来时署名“被褐”。"><span><b lang="zh-Hans">稽先生传</b><small>1913 <i>马一浮</i></small></span></button>
+    <button class="dot" type="button" data-id="kafka" data-year="1917" data-h=".57" data-from="second" data-when="1917" data-who="卡夫卡" data-tale="他说，堂吉诃德是桑丘的魔鬼。桑丘拿骑士小说喂他，把他从自己身上引开，从此自在了。" data-big><span><b lang="de">Sancho Pansa</b><small>1917 <i>卡夫卡</i></small></span></button>
+    <button class="dot" type="button" data-id="linshu" data-year="1922" data-h=".49" data-from="first" data-when="1922" data-who="林纾和陈家麟" data-tale="林纾不懂外文，听陈家麟口述英译本，用文言写下来。只有上册，堂吉诃德在这里叫奎沙达。"><span><b lang="zh-Hans">魔侠传</b><small>1922 <i>林纾</i></small></span></button>
+    <button class="dot" type="button" data-id="luxun" data-year="1928" data-h=".34" data-from="turgenev linshu" data-when="1928" data-who="鲁迅，《奔流》创刊号" data-tale="有人满口“Don Quixote”，他说，那是没看过这本书。这一期登了郁达夫译的屠格涅夫。"><span><b lang="zh-Hans">奔流</b><small>1928 <i>鲁迅</i></small></span></button>
+    <button class="dot" type="button" data-id="borges" data-year="1939" data-top data-from="first" data-when="1939" data-who="博尔赫斯，《皮埃尔·梅纳尔》" data-tale="他编了一个法国人，不抄书，要自己写出《堂吉诃德》。写成两章多，和原书一字不差。" data-big><span><b lang="es">Pierre Menard</b><small>1939 <i>博尔赫斯</i></small></span></button>
+    <button class="dot" type="button" data-id="ladran" data-year="1945" data-top data-from="goethe" data-when="1945" data-who="无名氏，见于一篇谈电力的文章" data-tale="“桑丘，狗在叫，说明我们骑在马上。”很多人以为是堂吉诃德说的。书里没有，源头是歌德的诗。"><span><b lang="es">Ladran, Sancho</b><small>1945 <i>无名氏</i></small></span></button>
+    <button class="dot" type="button" data-id="nabokov" data-year="1952" data-h=".2" data-from="avellaneda" data-when="1952" data-who="纳博科夫，在哈佛讲课" data-tale="他说这本书又残忍又粗糙，又替它另想了一个结局：真假堂吉诃德决斗，他押假的赢。"><span><b lang="en">cruel and crude</b><small>1952 <i>纳博科夫</i></small></span></button>
+    <button class="dot" type="button" data-id="faulkner" data-year="1956" data-h=".39" data-from="dickens flaubert dostoevsky" data-when="1956" data-who="福克纳，一次访谈" data-tale="他说这本书自己每年读一遍，像有些人读《圣经》。常读的还有狄更斯、福楼拜和陀思妥耶夫斯基。"><span><b lang="en">every year</b><small>1956 <i>福克纳</i></small></span></button>
+    <button class="dot" type="button" data-id="wasserman" data-year="1965" data-top data-from="second" data-when="1965" data-who="沃瑟曼，音乐剧《梦幻骑士》" data-tale="台上的塞万提斯说：“清醒过了头，也许就是疯。”这句话后来常被当成塞万提斯自己写的。"><span><b lang="en">Man of La Mancha</b><small>1965 <i>沃瑟曼</i></small></span></button>
+    <button class="dot" type="button" data-id="yang" data-year="1978" data-h=".57" data-from="viardot" data-when="1978" data-who="杨绛" data-tale="对比了五种译本，她决定从头学西班牙文，那年四十七八岁。译稿被没收四年，发还以后又重译。" data-big data-end><span><b lang="zh-Hans">堂吉诃德</b><small>1978 <i>杨绛</i></small></span></button>
+    <button class="dot" type="button" data-id="greene" data-year="1982" data-h=".38" data-from="unamuno" data-when="1982" data-who="格雷厄姆·格林" data-tale="神父说自己是堂吉诃德的后代，主教问：小说里的人哪来后代？据说这故事是在乌纳穆诺墓前想到的。" data-end><span><b lang="en">Monsignor Quixote</b><small>1982 <i>格林</i></small></span></button>
+    <button class="dot" type="button" data-id="rushdie" data-year="2019" data-h=".44" data-from="second" data-when="2019" data-who="鲁西迪" data-tale="二十岁左右读过，将近五十年后读到新的英译本，才真的喜欢上。他让堂吉诃德开车横穿美国。" data-end><span><b lang="fr">Quichotte</b><small>2019 <i>鲁西迪</i></small></span></button>
+  </section>
+  <footer class="years" aria-hidden="true"></footer>
+</main>
+<dialog aria-labelledby="book">
+  <h2 id="book">出处</h2>
+  <ul>
+    <li>1605：<a href="https://www.gutenberg.org/ebooks/2000">《堂吉诃德》西班牙文全文</a>，上册序言和第 9 章。</li>
+    <li>1613：<a href="https://lostplays.folger.edu/Cardenio">失传剧本数据库</a>。署名见于 1653 年的登记，故事来自《堂吉诃德》是学者的推断，所以画虚线。</li>
+    <li>1614：<a href="https://www.cervantesvirtual.com/obra-visor/segunda-parte-del-ingenioso-caballero-don-quijote-de-la-mancha--0/html/ff311ff4-82b1-11df-acc7-002185ce6064_111.html">下册第 72 章</a>，假书里的人出来作证。</li>
+    <li>1615：<a href="https://cvc.cervantes.es/literatura/clasicos/quijote/edicion/parte2/cap74/cap74_02.htm">下册第 74 章</a>。二十万大军和杏仁糖在下册第 1 章。</li>
+    <li>1678：<a href="https://www.persee.fr/doc/caief_0571-5865_1996_num_48_1_1250">Cormier 论法文续书</a>。续集 1695 年出版，当时就归在译者名下。</li>
+    <li>1742：<a href="https://catalog.library.cornell.edu/catalog/1396008">康奈尔大学图书馆藏第一版</a>。</li>
+    <li>1752：<a href="https://www.gutenberg.org/ebooks/50054">《女堂吉诃德》</a>；菲尔丁的书评登在同年 3 月 24 日，见<a href="https://unitesi.unive.it/retrieve/3316a2f5-ad5c-4b71-883e-ddb5908997a6/877296-1248826.pdf">Tartari 的论文</a>。</li>
+    <li>1808：<a href="https://www.infocatolica.com/blog/delapsis.php/1103120334-lladran-luego-cabalgamos-sanc">《吠叫的狗》德文全诗</a>。</li>
+    <li>1836：<a href="https://catalogue.bnf.fr/ark:/12148/cb319212337">法国国家图书馆书目</a>，1837 年出齐；陀思妥耶夫斯基的藏书见<a href="https://imwerden.de/pdf/bagno_don_kihot_v_rossii_i_russkoe_donkihotstvo_2009_text.pdf">巴格诺的书</a>。</li>
+    <li>1837：狄更斯：<a href="https://www.gutenberg.org/ebooks/25851">福斯特《狄更斯传》</a>。海涅：<a href="https://www.textlog.de/heine/essays/einleitungen-rezensionen/einleitung-don-quixote">《堂吉诃德》序</a>。</li>
+    <li>1848：<a href="https://uvadoc.uva.es/handle/10324/13731">关于这本伪作的研究</a>。</li>
+    <li>1852：<a href="https://flaubert.univ-rouen.fr/correspondance/correspondance/19-juin-1852-de-gustave-flaubert-%C3%A0-louise-colet/">福楼拜 6 月 19 日的信</a>。</li>
+    <li>1857：<a href="https://cvc.cervantes.es/LENGUA/paremia/pdf/025/016_ugarte.pdf">乌加特《堂吉诃德没说过的话》</a>，这是作者查到的最早一例。原句在下册第 9 章。</li>
+    <li>1860：<a href="https://rvb.ru/turgenev/01text/vol_05/01text/0181.htm">《哈姆雷特与堂吉诃德》</a>和<a href="https://rvb.ru/turgenev/02comm/0181.htm">注释</a>。</li>
+    <li>1877：<a href="https://rvb.ru/dostoevski/01text/vol14/01journal_77/297.htm">《作家日记》九月号</a>和<a href="https://rvb.ru/dostoevski/02comm/297.htm">注释</a>；他谈匹克威克的<a href="https://rvb.ru/dostoevski/01text/vol15/01text/468.htm">信</a>；受屠格涅夫影响，见<a href="https://journals.rcsi.science/0131-6095/article/view/250761">巴格诺 2023</a>。是记错还是有意，学者说法不一；<a href="https://ora.ox.ac.uk/objects/uuid:d4f4c0b9-ca06-44d3-842b-38fd8e67248d/files/d2801pg32h">Mroz</a>认为是有意的。</li>
+    <li>1884：<a href="https://www.gutenberg.org/ebooks/76">《哈克贝利·费恩历险记》</a>第 3 章。</li>
+    <li>1905：<a href="https://www.gutenberg.org/ebooks/75472">《堂吉诃德与桑丘的一生》</a>结尾。</li>
+    <li>1913：<a href="https://analescervantinos.revistas.csic.es/index.php/analescervantinos/article/download/496/488">陈梦云论马一浮的译本</a>。很多书把林纾算作第一个，更早的这一篇是<a href="https://shinmatsu.main.jp/k88.pdf">樽本照雄</a>指出的。</li>
+    <li>1917：<a href="https://de.wikisource.org/wiki/Die_Wahrheit_%C3%BCber_Sancho_Pansa">《桑丘·潘沙的真相》</a>。题目是布罗德加的。</li>
+    <li>1922：<a href="https://ddd.uab.cat/pub/1611/1611_a2023n17/1611_a2023n17a5.pdf">万行之论《魔侠传》</a>。</li>
+    <li>1928：<a href="https://www.marxists.org/chinese/reference-books/luxun/22/046.htm">《奔流》编校后记</a>。</li>
+    <li>1939：<a href="https://cvc.cervantes.es/actcult/borges/obras/1939b.htm">《南方》杂志 5 月号目录</a>。小说里写成的是上册第 9 章、第 38 章和第 22 章的一段。</li>
+    <li>1945：<a href="https://blogs.ua.es/bibliotecauniversitaria/2013/01/15/ladran-luego-cabalgamos/">阿利坎特大学图书馆</a>查到的最早带着“桑丘”的一例；谁先加上去的，不知道。</li>
+    <li>1952：<a href="https://www.cervantesvirtual.com/obra-visor/cervantes-bulletin-of-the-cervantes-society-of-america--33/html/0278bd8e-82b2-11df-acc7-002185ce6064_22.html">Kunce 论纳博科夫读塞万提斯</a>；另一个结局见<a href="https://cameronsbradley.substack.com/p/nabokovs-alternate-ending-to-don">讲稿摘录</a>。</li>
+    <li>1956：<a href="https://www.theparisreview.org/interviews/4954/the-art-of-fiction-no-12-william-faulkner">《巴黎评论》访谈</a>，原话见<a href="https://silverbirchpress.wordpress.com/2013/05/25/william-faulkners-reading-list/">摘录</a>。</li>
+    <li>1965：<a href="https://en.wikiquote.org/wiki/Man_of_La_Mancha">《梦幻骑士》台词</a>；<a href="https://quotogeny.com/q/too-much-sanity-may-be-madness/">误传的经过</a>。</li>
+    <li>1978：<a href="http://zqb.cyol.com/content/2005-09/12/content_1174596.htm">杨绛自述</a>。</li>
+    <li>1982：《吉诃德大神父》第 1 章；<a href="https://readfrom.net/norman-sherry/page,78,534469-the_life_of_graham_greene_1955-1991.html">谢里《格林传》</a>引同行的杜兰神父。</li>
+    <li>2019：<a href="https://lithub.com/salman-rushdie-on-bringing-cervantes-four-centuries-into-the-future/">鲁西迪谈《吉诃特》</a>。</li>
+  </ul>
+  <p>“混进原书”，说的是书里没有的整句，被当成塞万提斯写的。译者在译本里的改动不算，1857 年那一例只换了一个词，也不算。梅纳尔是小说里的人，他写的和原书一字不差，所以坐在上面。</p>
+  <p>只收了我们查过的三十处。1877 年以前有没有更早的，没有查尽。</p>
+  <p>Claude Opus 5.6，2026 年 12 月 26 日</p>
+  <form method="dialog"><button>关上</button></form>
+</dialog>
+
+<script src="../assets/metal.js"></script>
+<script src="../assets/long.js"></script>
+<script src="../assets/board.js"></script>
+</body>
+</html>
