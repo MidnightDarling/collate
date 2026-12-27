@@ -14,7 +14,8 @@
   /* 写了 data-long 的是长历史，能滑动和缩放，见 long.js */
   const far = 'long' in plot.dataset ? window.LONG({ board, plot, years, flat, since: S0, until: S1 }) : null; if (far) board.classList.add('is-long');
   pts.forEach((p, i) => { p.tag = END.includes(p) ? p.b : p.b.querySelector('span'); p.flip = 'end' in p.b.dataset; p.rank = i + (END.includes(p) ? 0 : 'big' in p.b.dataset ? 100 : 200); });
-  const measure = () => { if (far) for (const p of pts) { p.w = p.tag.offsetWidth; p.hgt = p.tag.offsetHeight; } };
+  /* 长历史里每个标签量两回：整条的，和只剩年份、人名的短条 */
+  const measure = () => { if (far) for (const p of pts) { const was = p.tag.classList.contains('is-short'); p.tag.classList.remove('is-short'); p.w = p.tag.offsetWidth; p.hgt = p.tag.offsetHeight; p.tag.classList.add('is-short'); p.sw = p.tag.offsetWidth; p.sh = p.tag.offsetHeight; p.tag.classList.toggle('is-short', was); } };
   const gap = el('g', '', svg), bridge = ['base', 'lit'].map((c) => { const p = el('path', c, gap); p.setAttribute('pathLength', 1); return p; });
   for (const p of pts) { p.g = el('g', '', svg); p.pip = el('circle', 'pip', p.g); p.ring = el('circle', 'pip-lit', p.g); }
 
@@ -60,14 +61,16 @@
     picked = p; const set = new Set(); if (p) { const go = (q, k, j) => { set.add(q); links.forEach((l) => { if (l[k] === q && !set.has(l[j])) go(l[j], k, j); }); }; go(p, 'b', 'a'); set.delete(p); go(p, 'a', 'b'); }
     root.classList.toggle('is-reading', !!p); for (const q of pts) { q.b.classList.toggle('is-kin', set.has(q)); q.g?.setAttribute('class', set.has(q) ? 'is-kin' : ''); } for (const l of links) l.g.setAttribute('class', set.has(l.a) && set.has(l.b) ? 'is-kin' : ''); read(); if (far) far.label(pts, picked, links);
   };
-  let pin = null, keys = false; addEventListener('keydown', (e) => { keys = true; if (e.key === 'Escape') { pin = null; pick(null); } }, true); addEventListener('pointerdown', () => { keys = false; }, true);
-  for (const p of pts) { p.b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !held) pick(p); }); p.b.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !held) pick(pin); }); p.b.addEventListener('click', () => { pin = pin === p ? null : p; pick(pin); }); p.b.addEventListener('focus', () => { if (keys) { pick(p); if (far && p.year) far.show(p.year); } }); p.b.addEventListener('blur', () => { if (keys) pick(pin); }); }
+  let pin = null, keys = false, after = null; addEventListener('keydown', (e) => { keys = true; if (e.key === 'Escape') { pin = null; pick(null); } }, true); addEventListener('pointerdown', () => { keys = false; }, true);
+  /* 拉完松手时，手常常正好停在旁边的点上；先不读它，等手挪开一点再说，别把拉出来的那句话盖掉 */
+  addEventListener('pointermove', (e) => { if (after && Math.hypot(e.clientX - after[0], e.clientY - after[1]) > 12) after = null; });
+  for (const p of pts) { p.b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !held && !after) pick(p); }); p.b.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !held) pick(pin); }); p.b.addEventListener('click', () => { pin = pin === p ? null : p; pick(pin); }); p.b.addEventListener('focus', () => { if (keys) { pick(p); if (far && p.year) far.show(p.year); } }); p.b.addEventListener('blur', () => { if (keys) pick(pin); }); }
   board.addEventListener('click', (e) => { if (!e.target.closest('[data-id], .zoom')) { pin = null; pick(null); } });
 
   /* 从断口往外拉。越拉越细；不拉到头，它会自己缩回去 */
   let hand = null; const pullTo = (e) => { const b = tank.getBoundingClientRect(); goal = clamp((e.clientX - b.left - REACH) / (b.width - REACH * 2)); done = goal > .985; if (done) goal = 1; range.value = Math.round(goal * GAP); };
   tank.addEventListener('pointerdown', (e) => { if (held || (far && (far.busy() || !far.sees(HEAD.year, TAIL.year)))) return; held = true; hand = e.pointerId; far?.pull(() => { held = done = false; goal = range.value = 0; }); pin = null; pick(null); tank.setPointerCapture(e.pointerId); pullTo(e); }); tank.addEventListener('pointermove', (e) => { if (held && e.pointerId === hand) pullTo(e); });
-  for (const t of ['pointerup', 'pointercancel']) tank.addEventListener(t, (e) => { if (e.pointerId !== hand || !held) return; held = false; if (!done) goal = range.value = 0; });
+  for (const t of ['pointerup', 'pointercancel']) tank.addEventListener(t, (e) => { if (e.pointerId !== hand || !held) return; held = false; after = [e.clientX, e.clientY]; if (!done) goal = range.value = 0; });
   tank.addEventListener('pointerenter', () => { near = true; }); tank.addEventListener('pointerleave', () => { near = false; });
   range.addEventListener('focus', () => { if (keys) far?.show(HEAD.year, TAIL.year); });
   range.addEventListener('input', () => { goal = range.value / GAP; done = goal >= 1; });
@@ -93,7 +96,7 @@
     requestAnimationFrame(tick);
   };
   const book = document.querySelector('dialog'); document.querySelector('.tag:not(.zoom *)').addEventListener('click', () => book.showModal()); book.addEventListener('click', (e) => { if (e.target === book) book.close(); });
-  root.classList.add('is-on'); root.classList.toggle('is-metal', !!metal); measure(); lay(); read(); const again = () => { measure(); lay(); }; addEventListener('resize', again); document.fonts.ready.then(again); if (far) { const eye = new ResizeObserver(again); for (const p of pts) eye.observe(p.tag); } /* 字体晚到，标签的宽窄会变 */
+  root.classList.add('is-on'); root.classList.toggle('is-metal', !!metal); measure(); lay(); read(); const again = () => { measure(); lay(); }; addEventListener('resize', again); document.fonts.ready.then(again); if (far) { let soon = 0; const eye = new ResizeObserver(() => { soon ||= requestAnimationFrame(() => { soon = 0; again(); }); }); for (const p of pts) eye.observe(p.tag); } /* 字体晚到，标签的宽窄会变；标签换成短条也会变，所以等到下一帧再摆 */
   /* 少见的文字靠网上的字体；几秒内没到，先写 data-plain 里的汉字，到了再换回来 */
   const rare = [...document.querySelectorAll('[data-plain]')], link = document.querySelector('link[onload]'), own = rare.map((b) => [b.textContent, b.lang]);
   const write = (plain) => { rare.forEach((b, i) => { b.textContent = plain ? b.dataset.plain : own[i][0]; b.lang = plain ? 'zh-Hans' : own[i][1]; }); root.classList.remove('is-fetching'); measure(); lay(); };

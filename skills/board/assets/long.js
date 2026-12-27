@@ -62,24 +62,36 @@
       const act = { ArrowLeft: () => slide(-w * .18), ArrowRight: () => slide(w * .18), '+': () => zoom(1.5), '=': () => zoom(1.5), '-': () => zoom(1 / 1.5), 0: () => aim([A, B]) }[e.key]; if (act) { e.preventDefault(); act(); }
     });
 
-    /* 标签先来先坐：要紧的先占位置，坐不下的先收起来，放大了再出来 */
+    /* 标签先来先坐：要紧的先占位置。坐不下时，先请挡路的那一个换到另一边；还不行，只留年份和人名；最上面一行的，线上坐不下就坐到线下；再不行才收起来，放大了再出来 */
     const hit = (a, b, g = 0) => a[0] < b[2] + g && a[2] > b[0] - g && a[1] < b[3] && a[3] > b[1];
     const inside = (box, [x0, y0]) => x0 > box[0] && x0 < box[2] && y0 > box[1] && y0 < box[3];
+    const same = (s, t) => !!s && !!t && s[0] === t[0] && s[1] === t[1];
+    const spotsOf = (p) => { const s = p.top ? [[0, -1], [1, -1]] : [[0, 1], [1, 1], [0, -1], [1, -1]]; if (p.flip) s.unshift(...s.splice(1, 1)); return s; };
+    const boxAt = (p, s, short) => { const [px, py] = p.p, bw = short ? p.sw : p.w, bh = short ? p.sh : p.hgt, left = s[0] ? px - bw + 6 : px - 6, topY = s[1] > 0 ? py + 13 : py - bh - 13; return [left, topY, left + bw, topY + bh]; };
     const label = (pts, picked, links) => {
       const wires = links.flatMap((k) => k.c.flatMap(([a, b, c, d]) => Array.from({ length: 49 }, (_, i) => { const t = i / 48, u = 1 - t; return [0, 1].map((n) => u * u * u * a[n] + 3 * u * u * t * b[n] + 3 * u * t * t * c[n] + t * t * t * d[n]); }))).filter(([px]) => px > -20 && px < W + 20);
       const order = [...pts].sort((a, b) => (b === picked) - (a === picked) || a.rank - b.rank), taken = [];
-      for (const p of order) {
-        const [px, py] = p.p, seen = px > -8 && px < W + 8; let best = null;
-        const spots = p.top ? [[0, -1], [1, -1]] : [[0, 1], [1, 1], [0, -1], [1, -1]]; if (p.flip) spots.unshift(...spots.splice(1, 1));
-        let least = Infinity; /* 线少的那一边优先；已经坐下的，差得不多就不挪 */
-        if (seen) for (const s of spots) {
-          const left = s[0] ? px - p.w + 6 : px - 6, topY = s[1] > 0 ? py + 13 : py - p.hgt - 13, box = [left, topY, left + p.w, topY + p.hgt];
-          if (p !== picked && (box[0] < 4 || box[2] > W - 4)) continue; if (taken.some((t) => hit(box, t, 14)) || pts.some((q) => q !== p && hit(box, [q.p[0] - 7, q.p[1] - 7, q.p[0] + 7, q.p[1] + 7]))) { if (p !== picked) continue; }
-          const cost = wires.filter((q) => inside(box, q)).length + spots.indexOf(s) * .5 - (p.spot && p.spot[0] === s[0] && p.spot[1] === s[1] ? 3 : 0); if (cost < least) { least = cost; best = { s, box }; }
+      const fits = (box) => box[0] >= 4 && box[2] <= W - 4, onPip = (box, p) => pts.some((q) => q !== p && hit(box, [q.p[0] - 7, q.p[1] - 7, q.p[0] + 7, q.p[1] + 7]));
+      const free = (box, p, skip) => fits(box) && !onPip(box, p) && !taken.some((t) => t !== skip && hit(box, t.box, 14));
+      /* 线少的那一边优先；已经坐下的，差得不多就不挪。线下那一排线多，压着线就不去 */
+      const choose = (p, short, under) => { let best = null, least = Infinity; for (const [i, s] of (under ? [[0, 1], [1, 1]] : spotsOf(p)).entries()) { const box = boxAt(p, s, short); if (p !== picked && !free(box, p)) continue; const crossed = wires.filter((q) => inside(box, q)).length; if (under && crossed > 4) continue; const cost = crossed + i * .5 - (same(p.spot, s) && !!p.short === short ? 3 : 0); if (cost < least) { least = cost; best = { p, s, box, short }; } } return best; };
+      const shove = (p, short) => {
+        for (const s of spotsOf(p)) {
+          const box = boxAt(p, s, short), block = taken.filter((t) => hit(box, t.box, 14)); if (!fits(box) || onPip(box, p) || block.length !== 1 || block[0].p === picked) continue;
+          const t = block[0]; for (const u of spotsOf(t.p)) { if (same(u, t.s)) continue; const moved = boxAt(t.p, u, t.short); if (free(moved, t.p, t) && !hit(moved, box, 14)) { Object.assign(t, { s: u, box: moved }); put(t.p, t); return { p, s, box, short }; } }
         }
-        p.spot = best?.s ?? null; p.tag.classList.toggle('is-away', !best); if (best) { taken.push(best.box); const own = p.tag !== p.b, nudge = p === picked ? clamp(best.box[0], 8, Math.max(8, W - p.w - 8)) - best.box[0] : 0; p.tag.classList.toggle('is-left', !!best.s[0]); p.tag.style.transform = `translate(${best.box[0] + nudge - (own ? px : 0)}px,${best.box[1] - (own ? py : 0)}px)`; }
+        return null;
+      };
+      const put = (p, seat) => {
+        p.spot = seat?.s ?? null; p.short = !!seat?.short; p.tag.classList.toggle('is-away', !seat); p.tag.classList.toggle('is-short', p.short); if (!seat) return;
+        const [px, py] = p.p, own = p.tag !== p.b, bw = seat.box[2] - seat.box[0], nudge = p === picked ? clamp(seat.box[0], 8, Math.max(8, W - bw - 8)) - seat.box[0] : 0;
+        p.tag.classList.toggle('is-left', !!seat.s[0]); p.tag.style.transform = `translate(${seat.box[0] + nudge - (own ? px : 0)}px,${seat.box[1] - (own ? py : 0)}px)`;
+      };
+      for (const p of order) {
+        const seen = p.p[0] > -8 && p.p[0] < W + 8, seat = !seen ? null : p === picked ? choose(p, false) : choose(p, false) || shove(p, false) || choose(p, true) || shove(p, true) || (p.top && (choose(p, false, true) || choose(p, true, true))) || null;
+        if (seat) taken.push(seat); put(p, seat);
       }
-      for (const r of document.querySelectorAll('.row')) { const box = [r.offsetLeft, r.offsetTop, r.offsetLeft + r.offsetWidth, r.offsetTop + r.offsetHeight]; r.classList.toggle('is-away', wires.some((q) => inside(box, q)) || taken.some((t) => hit(box, t, 8)) || pts.some((q) => hit(box, [q.p[0] - 8, q.p[1] - 8, q.p[0] + 8, q.p[1] + 8]))); }
+      for (const r of document.querySelectorAll('.row')) { const box = [r.offsetLeft, r.offsetTop, r.offsetLeft + r.offsetWidth, r.offsetTop + r.offsetHeight]; r.classList.toggle('is-away', wires.some((q) => inside(box, q)) || taken.some((t) => hit(box, t.box, 8)) || pts.some((q) => hit(box, [q.p[0] - 8, q.p[1] - 8, q.p[0] + 8, q.p[1] + 8]))); }
     };
 
     /* 刻度跟着远近换：看全部时五百年一格，凑近了五年一格 */

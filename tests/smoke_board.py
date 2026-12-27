@@ -182,17 +182,42 @@ setTimeout(() => {
 </script>"""
 
 
-def visit(chrome: str, td: Path, text: str, before: str = "") -> dict:
+# On the Homer page: names that are hard to seat still show, and the pull's last words are not covered by the point the hand lands on.
+SEAT_PROBE = """<script>
+setTimeout(() => {
+  const far = board.far, out = {}, shown = (id) => { const b = document.querySelector(`[data-id="${id}"]`), t = b.closest('.ends') ? b : b.querySelector('span'); return !t.classList.contains('is-away'); };
+  out.big = [...document.querySelectorAll('.dot[data-big]')].filter((b) => !shown(b.dataset.id)).map((b) => b.dataset.id);
+  far.aim([1900, 1960]);
+  setTimeout(() => {
+    out.close = ['kafka', 'woolf', 'weil'].filter((id) => !shown(id));
+    far.aim([-749, 2026]);
+    setTimeout(() => {
+      const tank = document.querySelector('.tank'), box = tank.getBoundingClientRect(), y = box.top + box.height / 2;
+      const fire = (type, x) => tank.dispatchEvent(new PointerEvent(type, { pointerId: 7, pointerType: 'mouse', clientX: x, clientY: y, bubbles: true, cancelable: true }));
+      tank.setPointerCapture = () => {}; document.querySelector('.plot').setPointerCapture = () => {};
+      fire('pointerdown', box.left + 31); fire('pointermove', box.right); fire('pointerup', box.right + 20);
+      setTimeout(() => {
+        document.querySelector('[data-id="print"]').dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse', clientX: box.right + 20, clientY: y }));
+        out.after = [board.state().picked ?? null, document.querySelector('.side').textContent];
+        document.documentElement.dataset.seat = JSON.stringify(out);
+      }, 300);
+    }, 900);
+  }, 900);
+}, 2500);
+</script>"""
+
+
+def visit(chrome: str, td: Path, text: str, before: str = "", size: str = "1440,900") -> dict:
     """Open a page with no network, pull the break shut, and report what it showed."""
     text = re.sub(r'(href|src)="(?:\.\./assets/)?((?:board|metal|long)\.(?:css|js))"', lambda m: f'{m[1]}="{(ROOT / "assets" / m[2]).as_uri()}"', text)
     page = Path(tempfile.mkdtemp(dir=td)) / "visit.html"
     page.write_text(text.replace("<body>", f"<body>{before}{PROBE}", 1), encoding="utf-8")
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
-        r = subprocess.run([chrome, "--headless", "--no-first-run", f"--user-data-dir={profile}", "--window-size=1440,900", "--host-resolver-rules=MAP * ~NOTFOUND",
+        r = subprocess.run([chrome, "--headless", "--no-first-run", f"--user-data-dir={profile}", f"--window-size={size}", "--host-resolver-rules=MAP * ~NOTFOUND",
                             "--enable-unsafe-swiftshader", "--virtual-time-budget=7000", "--dump-dom", page.as_uri()], capture_output=True, text=True, timeout=180)
     tag = re.search(r"<html[^>]*>", r.stdout)
     expect(bool(tag), "the browser returned no page", r.stderr[-400:])
-    data = {k: html.unescape(v) for k, v in re.findall(r'data-(error|rest|done|long)="([^"]*)"', tag[0])}
+    data = {k: html.unescape(v) for k, v in re.findall(r'data-(error|rest|done|long|seat)="([^"]*)"', tag[0])}
     expect("error" not in data, "the page threw an error", data.get("error", ""))
     expect("rest" in data and "done" in data, "the page never settled", tag[0])
     return {k: json.loads(v) for k, v in data.items()}
@@ -209,6 +234,7 @@ def check_pages(td: Path) -> None:
         shown = {name: pool.submit(visit, chrome, td, text) for name, text in samples.items()}
         era = pool.submit(visit, chrome, td, era_page())
         walk = pool.submit(visit, chrome, td, HOMER, LONG_PROBE)
+        seat = pool.submit(visit, chrome, td, HOMER, SEAT_PROBE, "1024,768")  # a laptop screen, where names crowd
         plain = pool.submit(visit, chrome, td, FELLAH, nogl)
     for name, job in shown.items():
         gap, seen = re.search(r'class="sum"><b>(\d+)', samples[name])[1], job.result()
@@ -224,6 +250,11 @@ def check_pages(td: Path) -> None:
     expect(seen["pushed"] == 0, "focus on a far point pushes the page away", str(seen))
     expect(seen["loose"] == 0, "a label left its point", str(seen))
     expect(plain.result()["rest"][3] != "none", "without WebGL the plain lines should show")
+    seen = seat.result().get("seat")
+    expect(bool(seen), "the seating probe never finished")
+    expect(seen["big"] == [], "a big point has no name on the opening view", str(seen))
+    expect(seen["close"] == [], "close up, these names never show", str(seen))
+    expect(seen["after"][0] is None and seen["after"][1] == "又读到荷马了", "after the pull, the point under the hand covers the last words", str(seen))
 
 
 def main() -> int:
